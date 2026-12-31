@@ -224,6 +224,7 @@ def test_stdio_lifecycle_and_tools_list(tmp_path: Path) -> None:
 
     tools = responses[2]["result"]["tools"]
     assert [t["name"] for t in tools] == ["library_recall", "memory_recall", "resume_brief"]
+    assert "no matching evidence for this query" in tools[0]["description"]
     for tool in tools:
         assert tool["annotations"] == {
             "readOnlyHint": True,
@@ -389,6 +390,9 @@ def test_read_only_immutability_and_grounded_recall(tmp_path: Path) -> None:
             _rpc("tools/call", 4, {"name": "memory_recall", "arguments": {"query": "Checksums"}}),
             _rpc("tools/call", 5, {"name": "memory_recall", "arguments": {"query": "zebra_missing"}}),
             _rpc("tools/call", 6, {"name": "resume_brief", "arguments": {}}),
+            _rpc("tools/call", 7, {"name": "library_recall", "arguments": {
+                "question": "What is the active release pointer?",
+            }}),
         ]
     )
     proc = _run_cli(["mcp", "serve", str(workspace)], env=env, stdin_bytes=stream)
@@ -426,6 +430,11 @@ def test_read_only_immutability_and_grounded_recall(tmp_path: Path) -> None:
     assert brief["structuredContent"]["status"] == "complete"
     assert brief["structuredContent"]["partial"] is False
     assert brief["structuredContent"]["selection"] == "direct work area"
+
+    retried = responses[6]["result"]
+    assert json.loads(retried["content"][0]["text"]) == retried["structuredContent"]
+    assert retried["structuredContent"]["retry_phrase"] == "active release pointer"
+    assert retried["structuredContent"]["evidence"][0]["source"] == "Library/guide.md"
 
     cli_resume = _run_cli(["resume", str(workspace)], env=env)
     assert cli_resume.returncode == 0

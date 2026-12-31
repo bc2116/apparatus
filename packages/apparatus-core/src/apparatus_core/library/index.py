@@ -10,6 +10,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import secrets
 import sqlite3
 import stat
@@ -87,6 +88,7 @@ class RetrievalResult:
     hits: list[SearchHit]
     ignore_report: IgnoreReport
     coverage: SourceCoverage
+    retry_phrase: str | None = None
 
     def __iter__(self):
         # Preserve the existing two-value Python unpacking contract.
@@ -360,17 +362,48 @@ def _unlink_owned_relative(
     return False
 
 
-def _search_connection(connection: sqlite3.Connection, query: str, limit: int) -> list[SearchHit]:
+def _literal_excerpt(phrase: str) -> Callable[[str], str | None]:
+    # FTS5 treats RX-417 and RX 417 alike. Check the extracted characters
+    # before LIMIT and center the citation on the actual literal match.
+    words = r"\s+".join(f"(?ai:{re.escape(word)})" for word in phrase.split())
+    # Allow whitespace and ordinary prose delimiters only. A word boundary
+    # would accept 20 in −20, 5 in 5,25, C in C# and RX-417 in RX-417‑B.
+    start = r"""(?<![^\s(\[{"'“‘])"""
+    end = r"""(?=$|[\s)\]}"”]|[.,:;!?'’](?!\w))"""
+    pattern = re.compile(start + words + end)
+
+    def excerpt(text: str) -> str | None:
+        match = pattern.search(text)
+        if match is None:
+            return None
+        first, last = match.span()
+        left = ("…" if first > 48 else "") + text[max(0, first - 48):first]
+        right = text[last:last + 80] + ("…" if last + 80 < len(text) else "")
+        subject = " ".join(match.group().split())
+        return f"{left}[{subject}]{right}"
+
+    return excerpt
+
+
+def _search_connection(
+    connection: sqlite3.Connection, query: str, limit: int, *, phrase: bool = False,
+) -> list[SearchHit]:
     if limit < 1:
         raise ValueError("search limit must be positive")
-    terms = _query_terms(query)
+    terms = _quote_term(query) if phrase else _query_terms(query)
     if not terms:
         return []
     try:
+        excerpt = "snippet(library_fts, 1, '[', ']', '…', 12)"
+        if phrase:
+            connection.create_function("literal_excerpt", 1, _literal_excerpt(query))
+            excerpt = "literal_excerpt(text)"
         rows = connection.execute(
-            "SELECT source_path, snippet(library_fts, 1, '[', ']', '…', 12), "
+            f"SELECT source_path, {excerpt} AS citation, "
             "-bm25(library_fts) AS score FROM library_fts "
-            "WHERE library_fts MATCH ? ORDER BY score DESC, source_path ASC LIMIT ?",
+            "WHERE library_fts MATCH ? "
+            + ("AND citation IS NOT NULL " if phrase else "")
+            + "ORDER BY score DESC, source_path ASC LIMIT ?",
             (terms, limit),
         ).fetchall()
     except sqlite3.Error as error:
@@ -438,6 +471,7 @@ def _readonly_database(cache: Path) -> sqlite3.Connection:
 def retrieve(
     workspace: str | Path, query: str, limit: int = 5, *,
     task_id: str | None = None, rebuild_index: bool = False, requested: bool = False,
+    retry_subject: Callable[[str], str | None] | None = None,
 ) -> RetrievalResult:
     """Share retrieval and retention behavior between Library search and recall."""
     if limit < 1:
@@ -460,12 +494,15 @@ def retrieve(
             try:
                 _build_replacement(connection, desired)
                 hits = _search_connection(connection, query, limit)
+                retry = retry_subject(query) if not hits and retry_subject else None
+                if retry:
+                    hits = _search_connection(connection, retry, limit, phrase=True)
             except sqlite3.Error as error:
                 raise IndexError("Library index could not be opened") from error
             finally:
                 connection.close()
             validate()
-            return RetrievalResult(hits, report, coverage)
+            return RetrievalResult(hits, report, coverage, retry)
 
 
 def has_extractions(cache: Path, rules: IgnoreRules) -> bool:
@@ -1253,8 +1290,12 @@ def _read_private_file(path: Path) -> bytes:
         os.close(descriptor)
 
 
+def _quote_term(term: str) -> str:
+    return '"' + term.replace('"', '""') + '"'
+
+
 def _query_terms(query: str) -> str:
-    return " ".join('"' + term.replace('"', '""') + '"' for term in query.split())
+    return " ".join(_quote_term(term) for term in query.split())
 
 
 def _timestamp() -> str:
