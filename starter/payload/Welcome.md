@@ -13,8 +13,8 @@ language. It knows how this workspace is organized and follows its rules.
 - **Your project folders** — keep each effort's working files and finished
   deliverables together, using your existing folder names.
 - **Library** — source documents you drop in. When your assistant uses them,
-  it tells you which one it used. If the answer isn't in your Library, it says
-  so instead of guessing.
+  it tells you which one it used. If a search finds no matching evidence,
+  it says what it tried and flags any missing or outdated sources.
 - **Memory** — what your assistant remembers for you: durable facts, and the
   people and organizations you work with. Decisions live in Memory too; existing
   Decisions folders remain readable in place.

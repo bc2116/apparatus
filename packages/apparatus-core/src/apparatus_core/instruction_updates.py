@@ -162,6 +162,13 @@ RESUME_PREVIOUS_INSTRUCTIONS = {
     'AGENTS.md': '0e8ce384c8c71250fbce7cd09f68e3a1eeddca31ba2553bce73edfd50e29179a',
 }
 
+# Exact 0.0.3 stock before query-scoped Library guidance.
+RECALL_PREVIOUS_INSTRUCTIONS = {
+    'Welcome.md': 'a2d4b26fddd5bc23a709f5e6c756476f0b5d6d86772774757dbaab09dda3eee8',
+    '.agents/skills/apparatus-research-and-summarize/SKILL.md': '9ec46a37f5c127a20a3320fb13f25e16ee4f2131b6c13a2145c89943a164f2a7',
+}
+
+
 def _digest(content: bytes) -> str:
     return hashlib.sha256(content.replace(b"\r\n", b"\n")).hexdigest()
 
@@ -175,6 +182,7 @@ def known_instruction(relative: str, content: bytes) -> bool:
         EXPLICIT_MEMORY_PREVIOUS_INSTRUCTIONS,
         VERIFIABLE_MEMORY_PREVIOUS_INSTRUCTIONS,
         RESUME_PREVIOUS_INSTRUCTIONS,
+        RECALL_PREVIOUS_INSTRUCTIONS,
     )}
 
 

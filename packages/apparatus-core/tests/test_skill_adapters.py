@@ -111,6 +111,58 @@ def test_adapter_preserves_special_yaml_description_verbatim_and_crlf_ownership(
     )
 
 
+@pytest.mark.parametrize("edited", [False, True])
+def test_upgrade_preserves_edits_and_only_refreshes_a_selected_project(
+    tmp_path, capsys, monkeypatch, edited,
+):
+    monkeypatch.setenv("APPARATUS_HOME", str(tmp_path / "home"))
+    area = _init_area(tmp_path / "area")
+    assert "apparatus render PROJECT" not in capsys.readouterr().out
+    # Recreate the stock text and pointer-free links shipped in 0.0.3.
+    old = Path(__file__).parent / "fixtures/instruction_updates_pr78"
+    files = ("Welcome.md", ".agents/skills/apparatus-research-and-summarize/SKILL.md")
+    expected = {}
+    for relative in files:
+        path = area / relative
+        original = (old / relative).read_text(encoding="utf-8").replace("\n", "\r\n").encode()
+        content = original + (b"\r\nKeep my edits.\r\n" if edited else b"")
+        expected[relative] = content if edited else path.read_bytes()
+        assert original.replace(b"\r\n", b"\n") != path.read_bytes().replace(b"\r\n", b"\n")
+        path.write_bytes(content)
+    project, other = area / "project", area / "other"
+    for target in (project, other):
+        target.mkdir()
+        binding.bind_project(target, area)
+        adapters.remove_owned_adapters(target, is_project=True, expected_relative_workspace="..")
+    adapters.remove_owned_adapters(area, is_project=False)
+
+    def files_under(root):
+        return {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+    baseline = files_under(project), files_under(other)
+    _init_area(area)
+    assert "apparatus render PROJECT" in capsys.readouterr().out
+    assert (files_under(project), files_under(other)) == baseline
+    assert {name: (area / name).read_bytes() for name in files} == expected
+    assert len(list(area.glob(".claude/skills/*/SKILL.md"))) == 7
+    assert check_command.run(argparse.Namespace(workspace=str(project), no_receipt=True)) == 0
+    args = argparse.Namespace(workspace=str(project))
+    assert render_command.run(args) == 0
+    for prefix in adapters.PROJECT_ADAPTER_PREFIXES:
+        assert len(list((project / prefix).glob("*/SKILL.md"))) == 7
+    rendered = files_under(project)
+    capsys.readouterr()
+    assert render_command.run(args) == 0
+    assert "written " not in capsys.readouterr().out
+    assert files_under(project) == rendered
+    args.remove_skill_adapters = True
+    assert render_command.run(args) == 0
+    _init_area(area)
+    assert "apparatus render PROJECT" not in capsys.readouterr().out
+    assert (files_under(project), files_under(other)) == baseline
+    assert {name: (area / name).read_bytes() for name in files} == expected
+
+
 def test_bound_project_bind_and_render_create_and_refresh_both_native_surfaces(tmp_path, capsys):
     area = _init_area(tmp_path / "area")
     project = area / "Clients" / "acme"

@@ -129,6 +129,12 @@ native Skill adapter, `apparatus check` reports `skill-adapter-drift`,
 unrecognized occupants. Actual app discovery and adapter-following remain
 separate verification checks.
 
+Repairing an enrolled work area refreshes that target only. When repair
+writes adapters, init also explains how to refresh a linked project with
+`apparatus render PROJECT`. An older link or deliberate removal may have
+zero owned adapters. This is a valid state. Rendering the project or
+binding it again can recreate the pointers.
+
 ## Task-first everyday work
 
 Welcome starts the actual request with useful defaults and only missing essential

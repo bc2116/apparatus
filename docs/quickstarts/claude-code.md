@@ -32,6 +32,13 @@ and `/ADOPT`. Omit adoption for fresh setup. Defaults are `~/Projects` and
 flat script. Existing projects and custom instructions stay in place or produce
 a conflict requiring reconciliation.
 
+## Optional native Skills in the 0.0.4 candidate
+
+Run `apparatus --version`. Public 0.0.3 supports the file workflow. Skip
+the native pointers and local tool server below on that version. After
+upgrading, run `apparatus render PROJECT` only in a linked project where
+you want pointers. See [refresh one linked project](../../installer/README.md#refresh-one-linked-project).
+
 `apparatus init`, `apparatus render`, and `apparatus project bind` generate thin
 pointer adapters under `.claude/skills/NAME/SKILL.md` (in both work areas and
 bound projects) that point back to the single canonical `.agents/skills/NAME/SKILL.md`
@@ -41,7 +48,7 @@ the chosen canonical `.agents/skills/NAME/SKILL.md`. This file-reading route doe
 not require a copied body or symlink. A listed thin wrapper has not yet proved
 that its body pointer is followed.
 
-## Optional local tool server
+## Optional local tool server in the 0.0.4 candidate
 
 You do not need a tool server to use Apparatus. If you want Claude Code to query
 Library evidence, Memory records, or your resume brief as native read-only tools

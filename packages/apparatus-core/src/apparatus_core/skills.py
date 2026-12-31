@@ -67,7 +67,7 @@ CARDS_PREVIOUS_ORIENTATION_DIGESTS: dict[str, str] = {'Welcome.md': 'cd52bfa9c71
 
 QUIET_PREVIOUS_ORIENTATION_DIGESTS: dict[str, str] = {'Welcome.md': 'a2d4b26fddd5bc23a709f5e6c756476f0b5d6d86772774757dbaab09dda3eee8', 'System/README.md': 'c28ad9968b6aef9f3a504eaaee077ee99d287189ec67a605e86cda3284633633'}
 
-CURRENT_ORIENTATION_DIGESTS: dict[str, str] = {'Welcome.md': 'a2d4b26fddd5bc23a709f5e6c756476f0b5d6d86772774757dbaab09dda3eee8', 'System/README.md': 'd44926de0f7557cc5d27af9060813195dd0ffb5677172ac35f7965f577e693e7'}
+CURRENT_ORIENTATION_DIGESTS: dict[str, str] = {'Welcome.md': '31e1a18adb22348a0a6c3689e5db928c188284a6cd4e2ff14932e21a63789b09', 'System/README.md': 'd44926de0f7557cc5d27af9060813195dd0ffb5677172ac35f7965f577e693e7'}
 
 def valid_name(value: object) -> bool:
     return isinstance(value, str) and 1 <= len(value) <= 64 and bool(_NAME.fullmatch(value))

@@ -151,6 +151,30 @@ controls. Restoring a catalog cannot recreate a deleted original. Follow the
 [current recovery specification](../docs/spec/managed-recovery.md) for exact
 coverage, including learned Skills and any supported Library cards.
 
+### Refresh one linked project
+
+Run `apparatus --version` first. Public 0.0.3 uses the file workflow. The
+0.0.4 candidate adds optional native Skill pointers and the local tool server.
+Use the same installation for setup and subsequent commands. Replace
+`WORKAREA` and `PROJECT` with the respective folder paths.
+
+1. Run `apparatus init WORKAREA` on the enrolled work area after upgrading
+   if setup has not already done so. This refreshes recognized stock files
+   and work-area pointers. It leaves existing project folders alone.
+2. If you want pointers in a previously linked project, run
+   `apparatus render PROJECT`. This refreshes its managed instruction link
+   and writes thin pointers under `.agents/skills` and `.claude/skills`.
+   Read the output for conflicts. Keep your edits and reconcile any
+   unrecognized file at the reported path before retrying.
+3. Run `apparatus check PROJECT`. A clean check can also mean zero managed
+   pointers, as on an older link or after intentional removal. Verify the
+   render output and ask the AI app to follow a pointer to the work-area
+   Skill. You can always ask it to read that file directly.
+
+Skip step 2 to keep a pointer-free project. To remove generated pointers,
+run `apparatus render PROJECT --remove-skill-adapters`. A later ordinary
+render or bind can recreate them. The work-area Skill bodies stay in place.
+
 ## Network sources and privacy
 
 Setup permits only these sources:

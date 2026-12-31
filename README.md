@@ -53,7 +53,8 @@ their legacy recovery behavior until explicit adoption.
 
 The seven built-in [Skills](docs/spec/skills.md) have one editable body each under
 `.agents/skills/`. Init migrates recognized older procedures to small pointers
-and preserves valid custom Skills. `init`, `render`, and `project bind` also
+and preserves valid custom Skills. With the **0.0.4 candidate**, `init` (work area),
+`render` (one target) and `project bind` (one project) also
 generate deterministic native Skill pointer adapters (under `.claude/skills/` in
 work areas, and under `.agents/skills/` and `.claude/skills/` in bound projects)
 that point back to each canonical `.agents/skills/NAME/SKILL.md` body without
@@ -86,6 +87,11 @@ support certification or evidence for untested desktop/CLI variants.
 with signed Windows and signed, notarized macOS installers. Actual installation
 and repair passed on hosted Windows x64 and Mac ARM64. The release includes
 verified Memory saves, a read-only resume brief and backup improvements.
+The 0.0.4 candidate adds native Skill pointers and the optional local tool
+server. Public 0.0.3 supports the file workflow. Run `apparatus --version`
+before using the new commands. For a project linked before upgrading, see
+[refresh one linked project](installer/README.md#refresh-one-linked-project).
+
 The [delivery record](docs/certification/release-delivery-0.0.3.md) verifies public
 file hashes and records the Mac acceptance retry. The
 [matrix](docs/certification/matrix.md) distinguishes native installer acceptance
@@ -99,9 +105,9 @@ Read the [decisions](docs/adr/ADR-0006-lean-workspace-and-skills.md),
 [development status](docs/plan/README.md). On the development branch,
 `apparatus mcp serve WORKAREA` provides an optional read-only local MCP stdio
 tool server (`library_recall`, `memory_recall`, and `resume_brief`), with
-opt-in `--memory-saves` adding explicit `task_*` and `memory_save_*` tools,
-observed in Codex CLI `0.166.0` (live Claude Code CLI and Cursor IDE MCP
-invocations remain unverified here).
+opt-in `--memory-saves` adding explicit `task_*` and `memory_save_*` tools.
+[Earlier Codex CLI observations](docs/notes/pr-78-verification.md) distinguish
+saving with the CLI from recalling through a tool in a fresh chat.
 
 ## Optional Mailbox Survey module
 
