@@ -83,7 +83,7 @@ One-way backup export to a chosen destination remains supported.
 | Decision history | Keep important decisions and reasons as part of Memory, not a separate daily chore. |
 | People | Keep useful roles, responsibilities, and commitments; easy correction and forgetting. |
 | Facts | Keep sources when known; correct or mark outdated; do not recall superseded material as current. |
-| Library recall | Keep local extraction/search/citations. Distinguish no match, missing source, stale data, and tool failure. |
+| Library recall | Keep local extraction, search and citations. Disclose a single bounded phrase retry on eligible questions with zero hits. Distinguish a query miss, missing source, stale data and tool failure. |
 | Library cards | Add now: automatically create a small grounded summary, topics, and source link on addition. Cards aid discovery; documents remain authoritative. |
 | Snapshots and restore | Keep automatic saves at meaningful work boundaries when available; restore on request and report actual coverage. |
 | Backup | Keep simple one-way export, including to synced storage, without a sharing approval. |
@@ -162,9 +162,9 @@ current AI app actually provides those controls.
 Core requires only **read files, write files, and run approved commands**.
 Codex, Claude Code, and Cursor are the initial adapter/testing priorities.
 Other capable apps and CLIs, including future ones, should be able to use the
-plain files from day zero. Optional adapters — including the optional read-only
-local tool server (`apparatus mcp serve`) — add convenience without a
-different core build or proprietary runtime. This is a compatibility design
+plain files from day zero. Optional adapters use the same core build. The
+local tool server (`apparatus mcp serve`) is read-only by default. The
+`--memory-saves` option adds task controls and explicit Memory saves. This is a compatibility design
 goal, not advance certification. OpenClaw and future desktop assistants can be
 evaluated when there is a concrete environment to test.
 

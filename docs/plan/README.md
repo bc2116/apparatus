@@ -1,5 +1,12 @@
 # Development Plan
 
+## Core 0.0.4
+
+The separate PDF lock update landed in GitHub PR #83. The next three
+product changes cover Library recall, the upgrade path and installed
+candidate qualification. One further PR records the signed dry run.
+Public delivery requires a separate decision after that rehearsal.
+
 **Owner direction (2026-11-12) — Native reach (post-0.0.3):** Following the
 completed [0.0.3 release](../certification/release-delivery-0.0.3.md) (PR-72
 through PR-75), add optional native reach across three focused PRs.
@@ -7,12 +14,11 @@ through PR-75), add optional native reach across three focused PRs.
 server for AI apps that support it; [PR-77](PR-77-native-skill-adapters.md)
 renders native Skill adapters in the work area and bound projects; and
 [PR-78](PR-78-memory-save-tools.md) adds opt-in Memory save tools to that
-server. These three prompts are cut and ready. Cutting them establishes no
-implementation, release or support claim, and they record an owner priority
-decision, not measured demand. Evidence for PR-76 to PR-78 is deterministic
+server. All three changes landed on the development branch and are outside
+the published 0.0.3 package. Evidence for PR-76 to PR-78 is deterministic
 tests plus dated matrix rows, without a per-PR evidence directory.
 
-**Active release sprint (2026-10-23):** The owner selected execution of the
+**Completed release sprint (2026-10-23):** The owner selected execution of the
 [long sprint](long-sprint-2026-10-23.md). [PR-72](PR-72-release-inventory.md)
 defines the [release inventory](../releases/next-release-inventory.md), followed
 by candidate qualification, signed rehearsal and delivery. Optional S2/C1 work
@@ -199,6 +205,10 @@ later slices remain planned.
 | 76 | [Optional local tool server, read-only](PR-76-local-tool-server.md) | Native reach | ✅ landed | 75 |
 | 77 | [Native Skill adapters](PR-77-native-skill-adapters.md) | Native reach | ✅ landed | 75 |
 | 78 | [Opt-in Memory save tools for the local tool server](PR-78-memory-save-tools.md) | Native reach | ✅ landed | 76 |
+| 79 | [Improve Library recall](PR-79-library-recall.md) | Core 0.0.4 | ✅ landed | 78 |
+| 80 | [Guide upgrades](PR-80-upgrade-guidance.md) | Core 0.0.4 | ready | 79 |
+| 81 | [Qualify installed 0.0.4](PR-81-candidate-004.md) | Core 0.0.4 | ready | 80 |
+| 82 | [Verify signed 0.0.4 rehearsal](PR-82-signed-rehearsal-004.md) | Core 0.0.4 | ready | 81 |
 
 Statuses: `ready` (prompt complete, dependencies may still be pending),
 `in progress — <branch>`, `✅ landed`, `blocked — <reason>`. Rework outlines

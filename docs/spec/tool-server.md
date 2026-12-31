@@ -39,7 +39,7 @@ The three default tools advertise MCP read-only annotations (`readOnlyHint: true
 Arguments: `{"question": string (non-empty, required), "limit": integer (1..20, default 5)}`. Invalid arguments return `isError: true` (`invalid_arguments`).
 
 Distinct non-error (`isError: false`) `status` outcomes:
-- `grounded` / `abstained`: Normal recall envelope (`question`, `threshold`, `evidence`, `generated_at`, `coverage: {"status": "complete" | "partial", "sources": [...]}`, optional `ignored_summary`). Notice partial source coverage remains explicit in `coverage.status == "partial"` rather than collapsing into a generic complete miss.
+- `grounded` / `abstained`: Normal recall envelope (`question`, `threshold`, `evidence`, `generated_at`, `coverage: {"status": "complete" | "partial", "sources": [...]}`, optional `ignored_summary` and `retry_phrase`). A miss applies only to this query. Check `coverage.status` for partial source availability. The [Library retrieval rules](library-sources.md#retrieval-and-derived-state) define the one permitted phrase retry.
 - `feature_disabled`: `library_indexing` is off for the work area.
 - `no_extractions`: No Library extractions have been ingested yet.
 - `invalid_extractions`: Existing Library extraction evidence is corrupt and needs `apparatus library ingest`.

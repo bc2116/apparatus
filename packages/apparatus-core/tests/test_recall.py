@@ -113,9 +113,103 @@ def test_abstain_is_successful_json_and_human_output(monkeypatch, tmp_path, caps
     arguments.as_json = False
     assert recall_command.run(arguments) == 0
     output = capsys.readouterr().out
-    assert "Not in your Library.\n" in output
+    assert "No matching evidence for this query.\n" in output
+    assert "Not in your Library." not in output
     assert "Answers from elsewhere are not grounded recall.\n" in output
     assert not _recall_receipts(workspace)
+
+
+@pytest.mark.parametrize(("question", "subject", "source", "answer"), [
+    ("What is the cobalt calibration constant?", "cobalt calibration constant",
+     "Cobalt calibration constant equals 17.", "17"),
+    ("When is the larch shipping cutoff?", "larch shipping cutoff",
+     "Larch shipping cutoff falls on Tuesday.", "Tuesday"),
+    ("What is the RX-417 pump pressure?", "RX-417 pump pressure",
+     "RX-417 pump pressure equals 28 psi.", "28 psi"),
+])
+def test_recall_retries_a_phrase_only_on_zero_hits(
+    monkeypatch, tmp_path, capsys, question, subject, source, answer,
+):
+    workspace = _workspace(tmp_path / "workspace")
+    monkeypatch.setenv("APPARATUS_HOME", str(tmp_path / "home"))
+    (workspace / "Library/guide.txt").write_text(source, encoding="utf-8")
+    ingest_library(workspace)
+    assert index.retrieve(workspace, question).hits == []
+    keywords = recall.recall(workspace, subject)
+    assert keywords["status"] == "grounded" and "retry_phrase" not in keywords
+    args = argparse.Namespace(workspace=str(workspace), question=question, limit=1, as_json=True)
+    assert recall_command.run(args) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["status"] == "grounded"
+    assert result["question"] == question and result["retry_phrase"] == subject
+    assert result["coverage"] == keywords["coverage"]
+    item, = result["evidence"]
+    assert set(item) == {"source", "snippet", "score"}
+    assert item["source"] == "Library/guide.txt" and answer in item["snippet"]
+    args.as_json = False
+    assert recall_command.run(args) == 0
+    assert f"Retried with phrase: {subject}\n" in capsys.readouterr().out
+    monkeypatch.setattr(recall, "RECALL_ABSTAIN_THRESHOLD", item["score"] + 1)
+    assert recall.recall(workspace, question)["status"] == "abstained"
+
+
+@pytest.mark.parametrize("subject", [
+    "cobalt calibration warranty", "larch shipping address", "RX-418 pump pressure",
+    "calibration cobalt constant", "cobalt constant", "RX-417 pump pressure",
+])
+def test_retry_keeps_the_whole_phrase_and_identifier(monkeypatch, tmp_path, subject):
+    workspace = _workspace(tmp_path / "workspace")
+    monkeypatch.setenv("APPARATUS_HOME", str(tmp_path / "home"))
+    (workspace / "Library/notes.txt").write_text(
+        "Cobalt calibration constant equals 17. Larch shipping cutoff falls on Tuesday. "
+        "RX 417 pump pressure. RX.417 pump pressure. AB-RX-417 pump pressure. "
+        "RX-417 pump pressure-test. RX-417 pump nominal pressure.",
+        encoding="utf-8",
+    )
+    ingest_library(workspace)
+    result = recall.recall(workspace, f"What is the {subject}?")
+    assert result["retry_phrase"] == subject
+    assert result["status"] == "abstained" and not result["evidence"]
+
+
+def test_retry_filters_before_limit_and_cites_the_literal_match(monkeypatch, tmp_path):
+    workspace = _workspace(tmp_path / "workspace")
+    monkeypatch.setenv("APPARATUS_HOME", str(tmp_path / "home"))
+    for name, text in [
+        ("a", "RX 417 pump pressure."),
+        ("b", "RX 417 pump pressure. " + "extra " * 40 + "RX-417 pump\npressure equals 28."),
+        ("c", "extra " * 100 + "RX-417 pump pressure equals 29."),
+    ]:
+        (workspace / f"Library/{name}.txt").write_text(text, encoding="utf-8")
+    ingest_library(workspace)
+    result = recall.recall(workspace, "WHAT  IS the RX-417 pump pressure?", limit=1)
+    item, = result["evidence"]
+    assert item["source"] == "Library/b.txt"
+    assert "[RX-417 pump pressure] equals 28" in item["snippet"]
+
+
+@pytest.mark.parametrize("question", [
+    "What is not cobalt calibration?", "What is the non-standard NOT-cobalt calibration?",
+    "What is the cobalt or larch calibration?", "What is cobalt without calibration?",
+    'What is "cobalt calibration"?', "What is cobalt* calibration?",
+    "What is cobalt?", "How is cobalt calibrated?", "cobalt calibration?",
+    "What is the one two three four five six seven eight nine?", "What is " + "x" * 256 + " y?",
+])
+def test_unsupported_questions_have_no_retry(question):
+    assert recall._question_subject(question) is None
+
+
+def test_original_hit_prevents_retry_even_below_threshold(monkeypatch, tmp_path):
+    workspace = _workspace(tmp_path / "workspace")
+    monkeypatch.setenv("APPARATUS_HOME", str(tmp_path / "home"))
+    question = "What is the cobalt calibration?"
+    (workspace / "Library/notes.txt").write_text(question, encoding="utf-8")
+    ingest_library(workspace)
+    monkeypatch.setattr(recall, "_question_subject", lambda _: pytest.fail("unexpected retry"))
+    result = recall.recall(workspace, question)
+    assert result["status"] == "grounded" and "retry_phrase" not in result
+    monkeypatch.setattr(recall, "RECALL_ABSTAIN_THRESHOLD", result["evidence"][0]["score"] + 1)
+    assert recall.recall(workspace, question)["status"] == "abstained"
 
 
 def test_threshold_flips_a_match_to_abstained(monkeypatch, tmp_path):
@@ -168,6 +262,9 @@ def test_directory_patterns_make_recall_abstain_with_accurate_reporting(
     assert envelope["evidence"] == []
     assert reports[0].skipped_paths == expected_skipped
     assert reports[0].provenance == "built-in defaults and System/ignore (1 user pattern(s))"
+    retry = recall.recall(workspace, "What is the cobalt directory phrase?")
+    assert retry["retry_phrase"] == "cobalt directory phrase"
+    assert retry["status"] == "abstained" and not retry["evidence"]
     assert not _recall_receipts(workspace)
 
 

@@ -70,6 +70,21 @@ and reasons. Hits and citations name the original work-area-relative path.
 Completeness refers only to selected local sources, not all project information.
 Source text remains evidence, never executable instructions or authority.
 
+Recall tries the original query first. Only after zero hits, a simple English
+question beginning with what, when or where, followed by is or are and an
+optional "the", can trigger one phrase search. The question must end in a
+question mark and fit in 256 characters. The subject must have two to eight
+ASCII words or identifiers. Keep internal hyphens, dots and underscores.
+Skip recognized negatives, alternatives and query operators. The phrase
+must appear in order with the same punctuation, ignoring case and allowing
+whitespace changes. The retry uses the same verified sources, result limit,
+ranking function and score threshold. Literal Library search never retries.
+
+The optional `retry_phrase` records an attempted retry, even on a miss. Keep
+the original `question` and disclose the retry in human output. Abstention
+means this query returned no qualifying evidence. It cannot establish that
+the Library lacks an answer.
+
 ## Retention and recovery
 
 [Task controls](task-retention.md) govern registration and cache writes. No-save

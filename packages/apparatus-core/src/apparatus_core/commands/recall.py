@@ -38,6 +38,8 @@ def _safe(value: str) -> str:
 def _render_human(envelope: recall_engine.RecallEnvelope) -> None:
     print(f"Status: {envelope['status']}")
     print(f"Question: {_safe(envelope['question'])}")
+    if "retry_phrase" in envelope:
+        print(f"Retried with phrase: {_safe(envelope['retry_phrase'])}")
     print(f"Threshold: {envelope['threshold']}")
     print(f"Generated at: {envelope['generated_at']}")
     coverage = envelope["coverage"]
@@ -49,7 +51,7 @@ def _render_human(envelope: recall_engine.RecallEnvelope) -> None:
         if coverage["status"] == "partial":
             print("No matching evidence from the available sources. Check the listed sources and run Library ingest after repair.")
         else:
-            print("Not in your Library.")
+            print("No matching evidence for this query.")
         print("Answers from elsewhere are not grounded recall.")
         return
     print("Evidence:")

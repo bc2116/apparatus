@@ -107,6 +107,32 @@ def test_add_extract_search_and_recall_cite_original_without_opening_sibling(are
     assert [item.source_path for item in sources.list_sources(root)] == [REPORT]
 
 
+def test_retry_revalidates_source_before_returning_a_hit(area, monkeypatch):
+    root, _ = area
+    assert add(area) == 0
+    no_save = readonly(area)
+    search = index._search_connection
+    calls = []
+
+    def search_then_invalidate(connection, query, limit, *, phrase=False):
+        hits = search(connection, query, limit, phrase=phrase)
+        calls.append((connection, query))
+        if phrase:
+            assert hits
+            # Simulate a lost source proof even where an open file denies edits.
+            def unavailable(self):
+                raise sources.SourceUnavailable("unavailable")
+            monkeypatch.setattr(sources.SourceRead, "validate", unavailable)
+        return hits
+
+    monkeypatch.setattr(index, "_search_connection", search_then_invalidate)
+    question = "What is the cobalt evidence?"
+    with pytest.raises(sources.SourceUnavailable):
+        recall.recall(root, question, task_id=no_save, write=forbidden)
+    assert [query for _, query in calls] == [question, "cobalt evidence"]
+    assert calls[0][0] is calls[1][0]
+
+
 def test_same_size_same_mtime_change_is_partial_until_explicit_reingest(area, tmp_path):
     root, task = area
     assert add(area) == add(area, HEALTHY) == 0
@@ -125,6 +151,15 @@ def test_same_size_same_mtime_change_is_partial_until_explicit_reingest(area, tm
     absent = recall.recall(root, "zircon", task_id=no_save, write=forbidden)
     assert absent["status"] == "abstained" and absent["evidence"] == []
     assert absent["coverage"]["status"] == "partial"
+    retry = recall.recall(root, "What is the cobalt evidence?", task_id=no_save, write=forbidden)
+    assert retry["retry_phrase"] == "cobalt evidence"
+    assert retry["coverage"] == absent["coverage"]
+    assert retry["status"] == "abstained" and not retry["evidence"]
+    healthy = recall.recall(root, "What is the cobalt independent evidence?", task_id=no_save)
+    assert healthy["status"] == "abstained"
+    healthy = recall.recall(root, "What is the cobalt independent healthy evidence?", task_id=no_save)
+    assert healthy["coverage"] == absent["coverage"]
+    assert [item["source"] for item in healthy["evidence"]] == [HEALTHY]
     assert tree(tmp_path) == before
     result = ingest.ingest_source(root, REPORT, task_id=task)
     assert result.counts["extracted"] == 1

@@ -10,6 +10,10 @@ All notable changes to Apparatus are documented in this file.
 
 ## Unreleased
 
+- Retry a simple Library question once with its full subject phrase if
+  the first query finds nothing. CLI and local tools disclose the retry
+  and describe a miss as a result for this query.
+
 - Generate deterministic regular UTF-8 native Skill pointer adapters under
   `.claude/skills/` in work areas and `.agents/skills/` and `.claude/skills/` in
   bound projects during `init`, `render`, and `project bind`, with
