@@ -179,6 +179,9 @@ def test_retry_keeps_the_whole_phrase_and_identifier(monkeypatch, tmp_path, subj
     ("part RX-417", "part RX-417.1"),
     ("threshold 5", "threshold 5,25 volts"),
     ("threshold 5", "threshold 5.25 volts"),
+    ("threshold 5", "threshold 5%"),
+    ("library C", "library C# version v2."),
+    ("library C", "library C++ version v3."),
 ])
 def test_retry_skips_partial_numbers_and_codes(monkeypatch, tmp_path, subject, different):
     workspace = _workspace(tmp_path / "workspace")

@@ -16,7 +16,6 @@ import sqlite3
 import stat
 import tempfile
 import time
-import unicodedata
 
 from apparatus_core import fs_transactions
 from apparatus_core.cache import library_cache_root
@@ -367,25 +366,21 @@ def _literal_excerpt(phrase: str) -> Callable[[str], str | None]:
     # FTS5 treats RX-417 and RX 417 alike. Check the extracted characters
     # before LIMIT and center the citation on the actual literal match.
     words = r"\s+".join(f"(?ai:{re.escape(word)})" for word in phrase.split())
-    pattern = re.compile(r"(?<![\w./+])(?<!\d,)" + words + r"(?![\w/+]|\.\w|,\d)")
-
-    def continuation(char: str) -> bool:
-        # Include non-breaking hyphens, signs and combining marks. A plain
-        # word boundary would accept a suffix, e.g. 20 in −20 or RX‑20.
-        return char in {"−", "±", "∓", "⁄", "∕", "٫", "٬"} or (
-            bool(char) and unicodedata.category(char) in {"Pd", "Mn", "Mc", "Me", "Cf"}
-        )
+    # Allow whitespace and ordinary prose delimiters only. A word boundary
+    # would accept 20 in −20, 5 in 5,25, C in C# and RX-417 in RX-417‑B.
+    start = r"""(?<![^\s(\[{"'“‘])"""
+    end = r"""(?=$|[\s)\]}"”]|[.,:;!?'’](?!\w))"""
+    pattern = re.compile(start + words + end)
 
     def excerpt(text: str) -> str | None:
-        for match in pattern.finditer(text):
-            start, end = match.span()
-            if continuation(text[start - 1:start]) or continuation(text[end:end + 1]):
-                continue
-            left = ("…" if start > 48 else "") + text[max(0, start - 48):start]
-            right = text[end:end + 80] + ("…" if end + 80 < len(text) else "")
-            subject = " ".join(match.group().split())
-            return f"{left}[{subject}]{right}"
-        return None
+        match = pattern.search(text)
+        if match is None:
+            return None
+        first, last = match.span()
+        left = ("…" if first > 48 else "") + text[max(0, first - 48):first]
+        right = text[last:last + 80] + ("…" if last + 80 < len(text) else "")
+        subject = " ".join(match.group().split())
+        return f"{left}[{subject}]{right}"
 
     return excerpt
 
