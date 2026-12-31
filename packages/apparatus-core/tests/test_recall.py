@@ -172,6 +172,29 @@ def test_retry_keeps_the_whole_phrase_and_identifier(monkeypatch, tmp_path, subj
     assert result["status"] == "abstained" and not result["evidence"]
 
 
+@pytest.mark.parametrize(("subject", "different"), [
+    ("20 degree setting", "−20 degree setting"),
+    ("20 degree setting", "0,20 degree setting"),
+    ("part RX-417", "part RX-417‑B"),
+    ("part RX-417", "part RX-417.1"),
+    ("threshold 5", "threshold 5,25 volts"),
+    ("threshold 5", "threshold 5.25 volts"),
+])
+def test_retry_skips_partial_numbers_and_codes(monkeypatch, tmp_path, subject, different):
+    workspace = _workspace(tmp_path / "workspace")
+    monkeypatch.setenv("APPARATUS_HOME", str(tmp_path / "home"))
+    source = workspace / "Library/notes.txt"
+    question = f"What is the {subject}?"
+    source.write_text(different, encoding="utf-8")
+    ingest_library(workspace)
+    assert recall.recall(workspace, question)["status"] == "abstained"
+    source.write_text(f"{different}. Use {subject}.", encoding="utf-8")
+    ingest_library(workspace)
+    result = recall.recall(workspace, question)
+    item, = result["evidence"]
+    assert f"Use [{subject}]." in item["snippet"]
+
+
 def test_retry_filters_before_limit_and_cites_the_literal_match(monkeypatch, tmp_path):
     workspace = _workspace(tmp_path / "workspace")
     monkeypatch.setenv("APPARATUS_HOME", str(tmp_path / "home"))
