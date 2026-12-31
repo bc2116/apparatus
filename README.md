@@ -76,8 +76,8 @@ After an explicit Library addition, the assistant can write a small grounded
 Finished work may receive one brief optional addition offer; no-save suppresses
 these offers and card capture. Card freshness is checked against current evidence.
 
-The [approved rework](docs/design/design-brief.md) still includes planned native
-discovery adapters. The focused two-chat gate passed for Cursor IDE with Luna,
+The [approved design](docs/design/design-brief.md) keeps native discovery
+optional. A previous two-chat check passed for Cursor IDE with Luna,
 Codex CLI with Terra, and Claude Code CLI with Sonnet. The
 [dated support matrix](docs/certification/matrix.md) records exact versions,
 settings, preserved failures and variant limits; these results are not broad
@@ -89,7 +89,9 @@ and repair passed on hosted Windows x64 and Mac ARM64. The release includes
 verified Memory saves, a read-only resume brief and backup improvements.
 The 0.0.4 candidate adds native Skill pointers and the optional local tool
 server. Public 0.0.3 supports the file workflow. Run `apparatus --version`
-before using the new commands. For a project linked before upgrading, see
+before using the new commands. If the command is missing, see
+[find the installed command](installer/README.md#find-the-installed-command).
+For a project linked before upgrading, see
 [refresh one linked project](installer/README.md#refresh-one-linked-project).
 
 The [delivery record](docs/certification/release-delivery-0.0.3.md) verifies public
