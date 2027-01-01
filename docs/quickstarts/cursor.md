@@ -31,6 +31,15 @@ Windows wrapper). The macOS package cannot select a custom root or pass
 adoption; use the flat script. Ask for the matching path option and command
 rather than silently enrolling an existing folder.
 
+## Optional native Skills in the 0.0.4 candidate
+
+Run `apparatus --version`. If the command is missing or points to a
+different installation, [find the installed command](../../installer/README.md#find-the-installed-command).
+Public 0.0.3 supports the file workflow. Skip
+the native pointers and local tool server below on that version. After
+upgrading, run `apparatus render PROJECT` only in a linked project where
+you want pointers. See [refresh one linked project](../../installer/README.md#refresh-one-linked-project).
+
 In a bound project, `apparatus project bind` and `apparatus render` generate thin
 pointer adapters under `PROJECT/.agents/skills/NAME/SKILL.md` pointing to the
 canonical `.agents/skills/NAME/SKILL.md` files in the work area; whether Cursor
@@ -40,7 +49,12 @@ canonical `.agents/skills/NAME/SKILL.md`. A native menu entry is not required;
 no duplicate body or symlink is needed. Existing Cursor **CLI** metadata probes
 were inconclusive and establish neither IDE discovery nor body execution.
 
-## Optional local tool server
+## Optional local tool server in the 0.0.4 candidate
+
+Use the same executable you checked above for the JSON `command` field.
+In local settings, use its resolved path if the app cannot find it. Use
+`.` only if the server starts in the intended work area or linked project.
+Otherwise specify the exact folder path. Choose one of the two modes.
 
 You do not need a tool server to use Apparatus. If you want Cursor to query
 Library evidence, Memory records, or your resume brief as native read-only tools

@@ -206,7 +206,7 @@ later slices remain planned.
 | 77 | [Native Skill adapters](PR-77-native-skill-adapters.md) | Native reach | ✅ landed | 75 |
 | 78 | [Opt-in Memory save tools for the local tool server](PR-78-memory-save-tools.md) | Native reach | ✅ landed | 76 |
 | 79 | [Improve Library recall](PR-79-library-recall.md) | Core 0.0.4 | ✅ landed | 78 |
-| 80 | [Guide upgrades](PR-80-upgrade-guidance.md) | Core 0.0.4 | ready | 79 |
+| 80 | [Guide upgrades](PR-80-upgrade-guidance.md) | Core 0.0.4 | ✅ landed | 79 |
 | 81 | [Qualify installed 0.0.4](PR-81-candidate-004.md) | Core 0.0.4 | ready | 80 |
 | 82 | [Verify signed 0.0.4 rehearsal](PR-82-signed-rehearsal-004.md) | Core 0.0.4 | ready | 81 |
 

@@ -10,6 +10,10 @@ All notable changes to Apparatus are documented in this file.
 
 ## Unreleased
 
+- Guide upgrades from 0.0.3 through an optional refresh of each linked
+  project's Skill pointers. Update the original Welcome and research
+  instructions while preserving edited copies.
+
 - Retry a simple Library question once with its full subject phrase if
   the first query finds nothing. CLI and local tools disclose the retry
   and describe a miss as a result for this query.

@@ -41,6 +41,15 @@ bound and resolved its linked work area. From a source checkout, first run
 the same read-only brief. This does not refresh the matrix's
 published installer, signing, repair, or public-release evidence.
 
+## Optional native Skills in the 0.0.4 candidate
+
+Run `apparatus --version`. If the command is missing or points to a
+different installation, [find the installed command](../../installer/README.md#find-the-installed-command).
+Public 0.0.3 supports the file workflow. Skip
+the native pointers and local tool server below on that version. After
+upgrading, run `apparatus render PROJECT` only in a linked project where
+you want pointers. See [refresh one linked project](../../installer/README.md#refresh-one-linked-project).
+
 `apparatus project bind` and `apparatus render` generate thin pointer adapters under
 `PROJECT/.agents/skills/NAME/SKILL.md` for built-in and adopted learned Skills,
 pointing to the single canonical `.agents/skills/NAME/SKILL.md` body in the
@@ -51,7 +60,12 @@ do not create duplicate Skills or infer execution from a menu.
 For a task you do not want retained, say “Don't save this task to Memory”; this
 still allows its requested deliverable and does not control provider retention.
 
-## Optional local tool server
+## Optional local tool server in the 0.0.4 candidate
+
+Use the same executable you checked above for the executable after `--`.
+In local settings, use its resolved path if the app cannot find it. Use
+`.` only if the server starts in the intended work area or linked project.
+Otherwise specify the exact folder path. Choose one of the two modes.
 
 You do not need a tool server to use Apparatus. If you want Codex CLI to query
 Library evidence, Memory records, or your resume brief as native read-only tools

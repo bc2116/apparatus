@@ -368,6 +368,11 @@ def _run(
             return 2
     state = "Workspace created." if enrollment_content is not None else (
         "Work area repaired." if changes else "Work area is already up to date.")
+    if enrollment_content is None and adapters.written:
+        state += (
+            "\nLinked projects stay unchanged. To add or refresh optional Skill pointers "
+            "in one linked project, run apparatus render PROJECT."
+        )
     if not context.save_memory:
         print(state)
         if context.task_id is None:
