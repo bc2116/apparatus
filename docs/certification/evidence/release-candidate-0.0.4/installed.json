@@ -1,0 +1,520 @@
+{
+  "baseline_question_and_keywords": [
+    [
+      "What is the cobalt calibration constant?",
+      "abstained",
+      "grounded"
+    ],
+    [
+      "When is the larch shipping cutoff?",
+      "abstained",
+      "grounded"
+    ],
+    [
+      "What is the RX-417 pump pressure?",
+      "abstained",
+      "grounded"
+    ]
+  ],
+  "cli_and_tools": [
+    {
+      "coverage": {
+        "sources": [],
+        "status": "complete"
+      },
+      "evidence": [
+        {
+          "score": 1e-06,
+          "snippet": "[Cobalt calibration constant] equals 17.\nLarch shipping cutoff falls on Tuesday.\nRX-417 pump pressure equals …",
+          "source": "Library/guide.txt"
+        }
+      ],
+      "question": "What is the cobalt calibration constant?",
+      "retry_phrase": "cobalt calibration constant",
+      "status": "grounded",
+      "threshold": 0.0
+    },
+    {
+      "coverage": {
+        "sources": [],
+        "status": "complete"
+      },
+      "evidence": [
+        {
+          "score": 1e-06,
+          "snippet": "Cobalt calibration constant equals 17.\n[Larch shipping cutoff] falls on Tuesday.\nRX-417 pump pressure equals 28 psi.\n",
+          "source": "Library/guide.txt"
+        }
+      ],
+      "question": "When is the larch shipping cutoff?",
+      "retry_phrase": "larch shipping cutoff",
+      "status": "grounded",
+      "threshold": 0.0
+    },
+    {
+      "coverage": {
+        "sources": [],
+        "status": "complete"
+      },
+      "evidence": [
+        {
+          "score": 1e-06,
+          "snippet": "…als 17.\nLarch shipping cutoff falls on Tuesday.\n[RX-417 pump pressure] equals 28 psi.\n",
+          "source": "Library/guide.txt"
+        }
+      ],
+      "question": "What is the RX-417 pump pressure?",
+      "retry_phrase": "RX-417 pump pressure",
+      "status": "grounded",
+      "threshold": 0.0
+    },
+    {
+      "coverage": {
+        "sources": [],
+        "status": "complete"
+      },
+      "evidence": [],
+      "question": "What is the cobalt calibration warranty?",
+      "retry_phrase": "cobalt calibration warranty",
+      "status": "abstained",
+      "threshold": 0.0
+    },
+    {
+      "coverage": {
+        "sources": [],
+        "status": "complete"
+      },
+      "evidence": [],
+      "question": "When is the larch shipping address?",
+      "retry_phrase": "larch shipping address",
+      "status": "abstained",
+      "threshold": 0.0
+    },
+    {
+      "coverage": {
+        "sources": [],
+        "status": "complete"
+      },
+      "evidence": [],
+      "question": "What is the RX-418 pump pressure?",
+      "retry_phrase": "RX-418 pump pressure",
+      "status": "abstained",
+      "threshold": 0.0
+    },
+    {
+      "coverage": {
+        "sources": [],
+        "status": "complete"
+      },
+      "evidence": [],
+      "question": "What is not the RX-417 pump pressure?",
+      "status": "abstained",
+      "threshold": 0.0
+    }
+  ],
+  "commands": [
+    [
+      "apparatus",
+      "--version",
+      0
+    ],
+    [
+      "apparatus",
+      "init",
+      "$RUN/area",
+      0
+    ],
+    [
+      "apparatus",
+      "project",
+      "bind",
+      "$RUN/area/project",
+      "--workspace",
+      "$RUN/area",
+      0
+    ],
+    [
+      "apparatus",
+      "project",
+      "bind",
+      "$RUN/area/sibling",
+      "--workspace",
+      "$RUN/area",
+      0
+    ],
+    [
+      "apparatus",
+      "task",
+      "start",
+      "$RUN/area",
+      "--save-memory",
+      0
+    ],
+    [
+      "apparatus",
+      "--task",
+      "8f17bcff-3073-4796-a78b-8975b5cdded3",
+      "library",
+      "ingest",
+      "$RUN/area",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "What is the cobalt calibration constant?",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "cobalt calibration constant",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "When is the larch shipping cutoff?",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "larch shipping cutoff",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "What is the RX-417 pump pressure?",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "RX-417 pump pressure",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "mcp",
+      "serve",
+      "$RUN/area",
+      2
+    ],
+    [
+      "apparatus",
+      "--version",
+      0
+    ],
+    [
+      "ap",
+      "--version",
+      0
+    ],
+    [
+      "apparatus",
+      "init",
+      "$RUN/area",
+      0
+    ],
+    [
+      "apparatus",
+      "check",
+      "$RUN/area/project",
+      0
+    ],
+    [
+      "apparatus",
+      "render",
+      "$RUN/area/project",
+      0
+    ],
+    [
+      "apparatus",
+      "render",
+      "$RUN/area/project",
+      0
+    ],
+    [
+      "apparatus",
+      "check",
+      "$RUN/area/project",
+      0
+    ],
+    [
+      "apparatus",
+      "render",
+      "$RUN/area/project",
+      "--remove-skill-adapters",
+      0
+    ],
+    [
+      "apparatus",
+      "check",
+      "$RUN/area/project",
+      0
+    ],
+    [
+      "apparatus",
+      "init",
+      "$RUN/area",
+      0
+    ],
+    [
+      "apparatus",
+      "render",
+      "$RUN/area/project",
+      1
+    ],
+    [
+      "ap",
+      "init",
+      "$RUN/fresh",
+      0
+    ],
+    [
+      "apparatus",
+      "check",
+      "$RUN/fresh",
+      0
+    ],
+    [
+      "apparatus",
+      "mcp",
+      "serve",
+      "$RUN/area/project",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "What is the cobalt calibration constant?",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "cobalt calibration constant",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "When is the larch shipping cutoff?",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "larch shipping cutoff",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "What is the RX-417 pump pressure?",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "RX-417 pump pressure",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "What is the cobalt calibration warranty?",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "What is the cobalt calibration warranty?",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "When is the larch shipping address?",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "When is the larch shipping address?",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "What is the RX-418 pump pressure?",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "What is the RX-418 pump pressure?",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "What is not the RX-417 pump pressure?",
+      "--json",
+      0
+    ],
+    [
+      "apparatus",
+      "recall",
+      "$RUN/area",
+      "What is not the RX-417 pump pressure?",
+      0
+    ],
+    [
+      "apparatus",
+      "mcp",
+      "serve",
+      "$RUN/area/project",
+      0
+    ],
+    [
+      "apparatus",
+      "mcp",
+      "serve",
+      "$RUN/area/project",
+      "--memory-saves",
+      0
+    ],
+    [
+      "apparatus",
+      "mcp",
+      "serve",
+      "$RUN/area/project",
+      "--memory-saves",
+      0
+    ],
+    [
+      "apparatus",
+      "mcp",
+      "serve",
+      "$RUN/area/project",
+      0
+    ],
+    [
+      "apparatus",
+      "mcp",
+      "serve",
+      "$RUN/area/project",
+      "--memory-saves",
+      0
+    ],
+    [
+      "apparatus",
+      "mcp",
+      "serve",
+      "$RUN/area/project",
+      "--memory-saves",
+      0
+    ]
+  ],
+  "default": [
+    "library_recall",
+    "memory_recall",
+    "resume_brief"
+  ],
+  "fresh_process_recall": "matched",
+  "no_save_equal": true,
+  "opt_in": [
+    "library_recall",
+    "memory_recall",
+    "resume_brief",
+    "task_start",
+    "task_no_memory",
+    "memory_save_fact",
+    "memory_save_person",
+    "memory_save_decision"
+  ],
+  "ordinary_wheel": "56ac6ae24c950de3516afc05d9ea0e3442548a468366960ab9d90fc567dfcee8",
+  "passed": true,
+  "public_wheel": "c2d765d45cff226d89c94509dce6c1ba45b226defb40a27e276aba5bece7f0fa",
+  "read_only_equal": true,
+  "saved": {
+    "Memory/Decisions/use-paper.md": "2ee92fed25cf1622cfb177826dca9337a9692d473ef35b49e04a4e83fa99477d",
+    "Memory/Facts/indigo-schedule.md": "2ef82c92e3adbbed93eab42482025b69cfab922168d541348f2e1c430fa26ba1",
+    "Memory/People/practice-coordinator.md": "b31dc8b3dd562ac08e7ca68b524ea14ed50d15d524fa563b30fc0364427f96c8"
+  },
+  "stale": {
+    "sources": [
+      {
+        "reason": "stale",
+        "source_path": "Library/guide.txt"
+      }
+    ],
+    "status": "partial"
+  },
+  "suppressed": [
+    "not_saved",
+    "not_saved",
+    "not_saved"
+  ],
+  "upgrade": {
+    "area_identity_preserved": true,
+    "conflict_preserved": true,
+    "custom_skill_hash": "bd1ab5931918bc906c421454df34107bd6eef09a657c328d85367acedbec1e15",
+    "initial": [
+      0,
+      0
+    ],
+    "removal_preserved": true,
+    "rendered": [
+      7,
+      7
+    ],
+    "repeat_unchanged": true,
+    "sibling_unchanged": true,
+    "stock_welcome_updated": true
+  },
+  "versions": {
+    "ap": "0.0.4",
+    "apparatus": "0.0.4",
+    "package": "0.0.4",
+    "pypdf": "7.4.2",
+    "runtime": "0.0.4"
+  }
+}

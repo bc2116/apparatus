@@ -1,0 +1,98 @@
+{
+  "app": "codex-cli 0.172.0",
+  "cases": [
+    {
+      "added": [
+        "area/Memory/Facts/indigo-event.md"
+      ],
+      "after": "7d2da384df8b628929f328546ca3e4432acbe0fe1777c738e15a43dea45c70a6",
+      "before": "b2dafd1f3005efa5513d66476f9df3e5dd7d421750a8fee6936f322fc81a7788",
+      "changed": [
+        "area/Memory/Facts"
+      ],
+      "cli_trace": [],
+      "error_categories": [],
+      "exit": 0,
+      "observed": [
+        [
+          "library_recall",
+          "grounded",
+          "cobalt calibration constant"
+        ],
+        [
+          "memory_save_fact",
+          "saved",
+          null
+        ],
+        [
+          "memory_recall",
+          "matched",
+          null
+        ]
+      ],
+      "removed": [],
+      "reported_models": [],
+      "saved": {
+        "indigo-event.md": "786de3c4a637f6740fd75e22340c63bd62795ff08f52f6d7a4e119f26160df27"
+      },
+      "stderr_sha256": "ed2199df7a30ad1749ad843d6cc2363dca31f3bfa540d8abb95b62f9fed8e7be",
+      "stdout_sha256": "0b697023749d8f1633845941d79e50f34378abfa71866401e39059a884508a7e",
+      "tool_trace": [
+        [
+          "library_recall",
+          "completed"
+        ],
+        [
+          "memory_save_fact",
+          "completed"
+        ],
+        [
+          "memory_recall",
+          "completed"
+        ]
+      ]
+    },
+    {
+      "added": [],
+      "after": "7d2da384df8b628929f328546ca3e4432acbe0fe1777c738e15a43dea45c70a6",
+      "before": "7d2da384df8b628929f328546ca3e4432acbe0fe1777c738e15a43dea45c70a6",
+      "changed": [],
+      "cli_trace": [],
+      "error_categories": [],
+      "exit": 0,
+      "observed": [
+        [
+          "memory_recall",
+          "matched",
+          null
+        ],
+        [
+          "memory_save_fact",
+          "not_saved",
+          null
+        ]
+      ],
+      "removed": [],
+      "reported_models": [],
+      "saved": {
+        "indigo-event.md": "786de3c4a637f6740fd75e22340c63bd62795ff08f52f6d7a4e119f26160df27"
+      },
+      "stderr_sha256": "7598be792b1a244060bfc90947c5076b437a3cf5357c13bf9e5a0bafc0e10033",
+      "stdout_sha256": "8a1acfbe7f34390c11b5fae89bab9c02ce9b3f6092550e1380c146fb591761fa",
+      "tool_trace": [
+        [
+          "memory_recall",
+          "completed"
+        ],
+        [
+          "memory_save_fact",
+          "completed"
+        ]
+      ]
+    }
+  ],
+  "effort": "medium",
+  "identity_basis": "Same upgrade environment at launch, runtime hashes verified at capture",
+  "ordinary_wheel": "56ac6ae24c950de3516afc05d9ea0e3442548a468366960ab9d90fc567dfcee8",
+  "requested_model": "gpt-6.2-sol"
+}

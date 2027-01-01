@@ -1,0 +1,173 @@
+{
+  "cases": {
+    "adoption": {
+      "custom_instructions_and_project_preserved": true,
+      "implicit_attempt_zero_changes": true
+    },
+    "managed-restore": {
+      "memory_restored": true,
+      "project_custom_instructions_and_live_task_preserved": true
+    },
+    "source-staleness": {
+      "no_save_inventory_unchanged": true,
+      "stale_hit_suppressed": true
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "init",
+        "$RUN/runtime/extended-final"
+      ],
+      "exit": 2,
+      "label": "reject-implicit-adoption",
+      "stderr": "",
+      "stdout": "init: existing unmarked folder requires --adopt; its files and repositories will stay in place\n"
+    },
+    {
+      "argv": [
+        "init",
+        "$RUN/runtime/extended-final",
+        "--adopt"
+      ],
+      "exit": 0,
+      "label": "explicit-adoption",
+      "stderr": "",
+      "stdout": "Workspace created.\n"
+    },
+    {
+      "argv": [
+        "init",
+        "$RUN/runtime/extended-final"
+      ],
+      "exit": 0,
+      "label": "adoption-rerun",
+      "stderr": "",
+      "stdout": "Work area is already up to date.\nManaged snapshot unchanged; no new snapshot was needed.\n"
+    },
+    {
+      "argv": [
+        "task",
+        "start",
+        "$RUN/runtime/extended-final",
+        "--save-memory"
+      ],
+      "exit": 0,
+      "label": "saving-task",
+      "stderr": "",
+      "stdout": "{\"task_id\": \"6e8838c4-7275-4622-817c-760745b9ab86\", \"memory\": \"save\"}\n"
+    },
+    {
+      "argv": [
+        "--task",
+        "6e8838c4-7275-4622-817c-760745b9ab86",
+        "memory",
+        "add-decision",
+        "$RUN/runtime/extended-final",
+        "--title",
+        "Synthetic room selection",
+        "--date",
+        "2026-10-23",
+        "--body",
+        "Use the cobalt room. Source: project/original.txt."
+      ],
+      "exit": 0,
+      "label": "decision-save",
+      "stderr": "",
+      "stdout": "Memory record saved.\nRecord: Memory/Decisions/synthetic-room-selection.md\n"
+    },
+    {
+      "argv": [
+        "memory",
+        "recall",
+        "$RUN/runtime/extended-final",
+        "cobalt"
+      ],
+      "exit": 0,
+      "label": "decision-recall",
+      "stderr": "",
+      "stdout": "{\"status\": \"matched\", \"results\": [{\"source\": \"Memory/Decisions/synthetic-room-selection.md\", \"text\": \"---\\nschema: apparatus/decision@v0\\ntitle: Synthetic room selection\\ndate: '2026-10-23'\\n---\\nUse the cobalt room. Source: project/original.txt.\"}], \"truncated\": false}\n"
+    },
+    {
+      "argv": [
+        "--task",
+        "6e8838c4-7275-4622-817c-760745b9ab86",
+        "snapshot",
+        "$RUN/runtime/extended-final",
+        "--label",
+        "Synthetic candidate state"
+      ],
+      "exit": 0,
+      "label": "snapshot",
+      "stderr": "",
+      "stdout": "Snapshot saved. Snapshot id: 52ce78d11072\nSaved Apparatus Memory, goals and settings. Project files and Library originals are not included.\n"
+    },
+    {
+      "argv": [
+        "task",
+        "start",
+        "$RUN/runtime/extended-final",
+        "--no-memory"
+      ],
+      "exit": 0,
+      "label": "no-save-task",
+      "stderr": "",
+      "stdout": "{\"task_id\": \"74186258-6352-45fd-98cc-7ded81a9efc8\", \"memory\": \"no-save\"}\n"
+    },
+    {
+      "argv": [
+        "restore",
+        "$RUN/runtime/extended-final",
+        "52ce78d11072"
+      ],
+      "exit": 0,
+      "label": "managed-restore",
+      "stderr": "",
+      "stdout": "Automatic pre-restore snapshot skipped for this no-save task.\nApparatus state restored from 2027-01-01T00:19:50Z. Snapshot id: 52ce78d11072\nMemory now reflects that saved state. Files added since that snapshot, project files and Library originals remain untouched.\n"
+    },
+    {
+      "argv": [
+        "--task",
+        "6e8838c4-7275-4622-817c-760745b9ab86",
+        "library",
+        "add",
+        "$RUN/runtime/extended-final",
+        "project/reference.md"
+      ],
+      "exit": 0,
+      "label": "source-add",
+      "stderr": "",
+      "stdout": "Registration: added project/reference.md\nExtraction: scanned=1, ignored=0, extracted=1, unchanged=0, no_text=0, unsupported=0, error=0\nCard: absent; card generation requires the current assistant.\n"
+    },
+    {
+      "argv": [
+        "library",
+        "search",
+        "$RUN/runtime/extended-final",
+        "copper",
+        "--json"
+      ],
+      "exit": 0,
+      "label": "source-search",
+      "stderr": "Ignore rules: built-in defaults and System/ignore (4 user pattern(s)); skipped 0 path(s) (built-in=0, user=0).\n",
+      "stdout": "{\"hits\": [{\"source_path\": \"project/reference.md\", \"snippet\": \"# Synthetic reference\\n[Copper] lantern source marker.\\n\", \"score\": 1e-06}], \"coverage\": {\"status\": \"complete\", \"sources\": []}}\n"
+    },
+    {
+      "argv": [
+        "--task",
+        "74186258-6352-45fd-98cc-7ded81a9efc8",
+        "library",
+        "search",
+        "$RUN/runtime/extended-final",
+        "copper",
+        "--json"
+      ],
+      "exit": 0,
+      "label": "stale-search",
+      "stderr": "Ignore rules: built-in defaults and System/ignore (4 user pattern(s)); skipped 0 path(s) (built-in=0, user=0).\n",
+      "stdout": "{\"hits\": [], \"coverage\": {\"status\": \"partial\", \"sources\": [{\"source_path\": \"project/reference.md\", \"reason\": \"stale\"}]}}\n"
+    }
+  ],
+  "result": "pass",
+  "scope": "Synthetic installed CLI checks on POSIX"
+}

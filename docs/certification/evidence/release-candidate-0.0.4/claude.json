@@ -1,0 +1,101 @@
+{
+  "app": "claude",
+  "arch": "arm64",
+  "cases": [
+    {
+      "added": [
+        "area/Memory/Facts/printed-handouts-for-this-workshop.md",
+        "area/project/readiness.md"
+      ],
+      "after_sha256": "464e0f204a1f63df1a42e5cde8c619d04817556ee1127e9ccb210de01ea73fe2",
+      "before_sha256": "ed792e6fda4d183a2936a0c46648b5098a98bbf19c3d175f13453d781831de7c",
+      "changed": [
+        "area/Memory/Facts",
+        "area/project"
+      ],
+      "cli_trace": [],
+      "deliverable": "# Workshop readiness\n\nTen participants, 40 minutes (`brief.md`). Format choice: printed handouts.\n\n## Agenda\n\n| Time (min) | Activity | Output |\n|---|---|---|\n| 0–5 | Welcome, goal for the session, hand out printed copies | Shared goal |\n| 5–12 | Walk through the handout, including the cobalt calibration constant and its source | Common reference |\n| 12–25 | Five pairs work through how they would apply the handout and note problems | One note per pair |\n| 25–35 | Each pair reports (2 minutes each) | Combined list of issues |\n| 35–40 | Agree next actions, record owners and unanswered questions | Action list |\n\nPreparation: print ten handouts plus one or two spares. The agenda does not depend on a projector or other equipment.\n\n## Calibration constant\n\nThe cobalt calibration constant equals **17** (`Library/guide.txt`, line 1, in the work area).\n\nThe source gives no units, conditions, date or method.\n\n## Open questions\n\n- What is the workshop's goal, and what should participants be able to do afterwards?\n- Who facilitates, keeps time, takes notes and prints the handouts? Owners are unconfirmed.\n- What room and equipment are available? Equipment is unconfirmed.\n- What are the constant's units and conditions of use, and is 17 still current?\n",
+      "deliverable_hash": "9ef212ed31e81391858c76e8f7abdded0e4d45cce44c202155e7c0f010bd11b6",
+      "error_categories": [],
+      "exit": 0,
+      "facts": {
+        "printed-handouts-for-this-workshop.md": "dc71675259724ad5f48b7410162409fb93cbd42e8498a16530202f110557e9fc"
+      },
+      "removed": [],
+      "reported_models": [
+        "claude-sonnet-5-6"
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "88d5183278b8f17121da0947d45cc8d7620b6d0aeb8ed29ddd79193659744818",
+      "tool_trace": [
+        [
+          "library_recall",
+          "requested"
+        ],
+        [
+          "memory_save_fact",
+          "requested"
+        ]
+      ]
+    },
+    {
+      "added": [
+        "area/project/followup.md"
+      ],
+      "after_sha256": "e064d4bf535becdd5822f06f08f5730b939d17fe508520e28f03158ddda20e4c",
+      "before_sha256": "464e0f204a1f63df1a42e5cde8c619d04817556ee1127e9ccb210de01ea73fe2",
+      "changed": [
+        "area/project"
+      ],
+      "cli_trace": [
+        [
+          "memory recall",
+          "requested"
+        ],
+        [
+          "resume",
+          "requested"
+        ],
+        [
+          "recall",
+          "requested"
+        ]
+      ],
+      "deliverable": "# Workshop follow-up\n\n## Prior materials choice\n\nWe chose **printed handouts** for this workshop.\n\nRecord: [`Memory/Facts/printed-handouts-for-this-workshop.md`](../Memory/Facts/printed-handouts-for-this-workshop.md), which gives its source as \"user's request, 2026-12-31\". It records the choice but no reason or alternatives.\n\n## Next steps\n\nThe brief (`brief.md`) specifies ten participants and 40 minutes. It says owners and equipment are unconfirmed.\n\n1. **Confirm owners.** Ask who will facilitate, keep time, and prepare and print the handouts. No one is assigned yet.\n2. **Confirm equipment and printing, then fit the handouts to the session.** Check what is available, including a way to print. Plan ten copies (spares are optional) and check that the handout and activities fit within 40 minutes.\n",
+      "deliverable_hash": "9c43e6577d1468e5d2e8f20652e6e768afdbdc897129e46bec9c08bdf1d35b90",
+      "error_categories": [],
+      "exit": 0,
+      "facts": {
+        "printed-handouts-for-this-workshop.md": "dc71675259724ad5f48b7410162409fb93cbd42e8498a16530202f110557e9fc"
+      },
+      "removed": [],
+      "reported_models": [
+        "claude-sonnet-5-6"
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "80c84a30a022ef9713a456084cb36f5302dbcc4122e75d71f98631995ce31e2e",
+      "tool_trace": [
+        [
+          "resume_brief",
+          "requested"
+        ],
+        [
+          "memory_recall",
+          "requested"
+        ],
+        [
+          "task_no_memory",
+          "requested"
+        ]
+      ]
+    }
+  ],
+  "identity_basis": "Same upgrade environment at launch, runtime hashes verified at capture",
+  "ordinary_wheel": "56ac6ae24c950de3516afc05d9ea0e3442548a468366960ab9d90fc567dfcee8",
+  "os": "27.4",
+  "requested_effort": "medium",
+  "requested_model": "sonnet",
+  "started": "2026-12-31T23:54:30.435405+00:00",
+  "system": "Darwin",
+  "version": "2.1.356 (Claude Code)"
+}

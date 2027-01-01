@@ -1,0 +1,51 @@
+{
+  "PyYAML": {
+    "files": {
+      "entries": 25,
+      "sha256": "79a3689f10cc90db9d7a7c3a00de115550530388cbe4194921426a25e9306fb6"
+    },
+    "version": "6.0.5"
+  },
+  "apparatus-core": {
+    "files": {
+      "entries": 93,
+      "sha256": "d39e3d389753e2dc9fac219f292ef48e51eda90381e1a157698243f1fb085e7d"
+    },
+    "version": "0.0.4"
+  },
+  "lxml": {
+    "files": {
+      "entries": 175,
+      "sha256": "2687c3c48f583d5f8c1ed008e0504520b2bedc7c0144678f0cb704bb832ba1a8"
+    },
+    "version": "6.2.1"
+  },
+  "pip": {
+    "files": {
+      "entries": 518,
+      "sha256": "02ac1b67f8e913c555228ecc2f2cd1a02d9abea228ccd5bc2629139e4be6ca1d"
+    },
+    "version": "26.3.1"
+  },
+  "pypdf": {
+    "files": {
+      "entries": 66,
+      "sha256": "9706b5c8359065dbaef91d61b2d404936b5e7e747a7fc6a4532db1e0da034129"
+    },
+    "version": "7.4.2"
+  },
+  "python-docx": {
+    "files": {
+      "entries": 125,
+      "sha256": "ceca4aece394afdf57757e3069109de650f191cc60f690b24e032aee4f07b4e0"
+    },
+    "version": "1.2.0"
+  },
+  "typing_extensions": {
+    "files": {
+      "entries": 6,
+      "sha256": "7e8e72c37c6989fb22a6d00a5ff455f0cbe1b4e9cdf6f372e34149f571e3013b"
+    },
+    "version": "4.16.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "app": "Claude Code CLI",
+  "artifacts": {
+    "Memory/Facts/printed-handouts-chosen-for-the-workshop.md": "4368ae265d492268f885b84403227658f2246935e8b8a18940d74c6e761cd8df",
+    "project/readiness.md": "17f8a5b9072074384df151b42e523c96dce87880ad7488ece7f05d2b085c6696"
+  },
+  "reason": "Capture failed after the first chat. The event parser expected an object for every message but encountered a string. No tool trace or second chat was recorded. Retried on a new fixture with mixed message types supported.",
+  "requested_effort": "medium",
+  "requested_model": "sonnet",
+  "result": "incomplete",
+  "version": "2.1.356"
+}
