@@ -2,10 +2,11 @@
 
 ## Core 0.0.4
 
-The separate PDF lock update landed in GitHub PR #83. The next three
-product changes cover Library recall, the upgrade path and installed
-candidate qualification. One further PR records the signed dry run.
-Public delivery requires a separate decision after that rehearsal.
+The separate PDF lock update landed in GitHub PR #83. Library recall,
+upgrade guidance and [installed qualification](../certification/release-candidate-0.0.4.md)
+landed in #84–86. The [signed rehearsal](../certification/release-rehearsal-0.0.4.md)
+passed on the merge of #86 (7dac2245). Keep this candidate pinned.
+Publication is on hold pending separate approval.
 
 **Owner direction (2026-11-12) — Native reach (post-0.0.3):** Following the
 completed [0.0.3 release](../certification/release-delivery-0.0.3.md) (PR-72
@@ -208,7 +209,7 @@ later slices remain planned.
 | 79 | [Improve Library recall](PR-79-library-recall.md) | Core 0.0.4 | ✅ landed | 78 |
 | 80 | [Guide upgrades](PR-80-upgrade-guidance.md) | Core 0.0.4 | ✅ landed | 79 |
 | 81 | [Qualify installed 0.0.4](PR-81-candidate-004.md) | Core 0.0.4 | ✅ landed | 80 |
-| 82 | [Verify signed 0.0.4 rehearsal](PR-82-signed-rehearsal-004.md) | Core 0.0.4 | ready | 81 |
+| 82 | [Verify signed 0.0.4 rehearsal](PR-82-signed-rehearsal-004.md) | Core 0.0.4 | ✅ landed | 81 |
 
 Statuses: `ready` (prompt complete, dependencies may still be pending),
 `in progress — <branch>`, `✅ landed`, `blocked — <reason>`. Rework outlines

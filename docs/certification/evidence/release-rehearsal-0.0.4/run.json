@@ -1,0 +1,654 @@
+{
+  "approvals": [
+    {
+      "environments": [
+        "signing"
+      ],
+      "state": "approved"
+    }
+  ],
+  "conclusion": "success",
+  "created_at": "2027-01-01T01:14:11Z",
+  "event": "workflow_dispatch",
+  "head_branch": "main",
+  "head_sha": "7dac2245ce769739a68605e242c6a2eb4b429655",
+  "html_url": "https://github.com/bc2116/apparatus/actions/runs/53067617254",
+  "id": 53067617254,
+  "jobs": [
+    {
+      "completed_at": "2027-01-01T03:41:15Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/bc2116/apparatus/actions/runs/53067617254/job/164378565103",
+      "id": 164378565103,
+      "name": "Sign and notarize macOS installer",
+      "started_at": "2027-01-01T03:40:42Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2027-01-01T03:40:44Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2027-01-01T03:40:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:40:46Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "started_at": "2027-01-01T03:40:44Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:40:47Z",
+          "conclusion": "success",
+          "name": "Download unsigned macOS installer",
+          "number": 3,
+          "started_at": "2027-01-01T03:40:46Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:08Z",
+          "conclusion": "success",
+          "name": "Sign, notarize, and staple installer package",
+          "number": 4,
+          "started_at": "2027-01-01T03:40:47Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:09Z",
+          "conclusion": "success",
+          "name": "Re-verify signed macOS package payload",
+          "number": 5,
+          "started_at": "2027-01-01T03:41:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:10Z",
+          "conclusion": "success",
+          "name": "Upload signed macOS installer package",
+          "number": 6,
+          "started_at": "2027-01-01T03:41:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:11Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 12,
+          "started_at": "2027-01-01T03:41:10Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:12Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "started_at": "2027-01-01T03:41:11Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "completed_at": "2027-01-01T01:14:31Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/bc2116/apparatus/actions/runs/53067617254/job/164378565994",
+      "id": 164378565994,
+      "name": "Build release files",
+      "started_at": "2027-01-01T01:14:18Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2027-01-01T01:14:20Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2027-01-01T01:14:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:21Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "started_at": "2027-01-01T01:14:20Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:26Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e",
+          "number": 3,
+          "started_at": "2027-01-01T01:14:21Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:27Z",
+          "conclusion": "success",
+          "name": "Sync workspace",
+          "number": 4,
+          "started_at": "2027-01-01T01:14:26Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:27Z",
+          "conclusion": "success",
+          "name": "Check release version and mode",
+          "number": 5,
+          "started_at": "2027-01-01T01:14:27Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:28Z",
+          "conclusion": "success",
+          "name": "Build universal payload",
+          "number": 6,
+          "started_at": "2027-01-01T01:14:27Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:28Z",
+          "conclusion": "success",
+          "name": "Build apparatus-core distribution",
+          "number": 7,
+          "started_at": "2027-01-01T01:14:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:28Z",
+          "conclusion": "success",
+          "name": "Resolve apparatus-core distribution files",
+          "number": 8,
+          "started_at": "2027-01-01T01:14:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:28Z",
+          "conclusion": "success",
+          "name": "Stage normalized release files",
+          "number": 9,
+          "started_at": "2027-01-01T01:14:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:29Z",
+          "conclusion": "success",
+          "name": "Upload release files",
+          "number": 10,
+          "started_at": "2027-01-01T01:14:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:30Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e",
+          "number": 19,
+          "started_at": "2027-01-01T01:14:29Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:30Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 20,
+          "started_at": "2027-01-01T01:14:30Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:30Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 21,
+          "started_at": "2027-01-01T01:14:30Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "completed_at": "2027-01-01T01:14:13Z",
+      "conclusion": "skipped",
+      "html_url": "https://github.com/bc2116/apparatus/actions/runs/53067617254/job/164378566315",
+      "id": 164378566315,
+      "name": "Native install and repair (${{ matrix.os }})",
+      "started_at": "2027-01-01T03:40:13Z",
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "completed_at": "2027-01-01T01:15:08Z",
+      "conclusion": "skipped",
+      "html_url": "https://github.com/bc2116/apparatus/actions/runs/53067617254/job/164378566871",
+      "id": 164378566871,
+      "name": "Sign Windows installer",
+      "started_at": "2027-01-01T03:40:13Z",
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "completed_at": "2027-01-01T01:16:28Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/bc2116/apparatus/actions/runs/53067617254/job/164378566934",
+      "id": 164378566934,
+      "name": "Sign Windows installer with Azure Artifact Signing",
+      "started_at": "2027-01-01T01:15:31Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2027-01-01T01:15:33Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2027-01-01T01:15:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:15:34Z",
+          "conclusion": "success",
+          "name": "Download unsigned Windows installer",
+          "number": 2,
+          "started_at": "2027-01-01T01:15:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:15:35Z",
+          "conclusion": "success",
+          "name": "Validate Azure signing configuration",
+          "number": 3,
+          "started_at": "2027-01-01T01:15:34Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:15:35Z",
+          "conclusion": "success",
+          "name": "Verify Azure signing input",
+          "number": 4,
+          "started_at": "2027-01-01T01:15:35Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:15:43Z",
+          "conclusion": "success",
+          "name": "Authenticate Azure signing identity with OIDC",
+          "number": 5,
+          "started_at": "2027-01-01T01:15:35Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:16:16Z",
+          "conclusion": "success",
+          "name": "Sign the downloaded Windows installer",
+          "number": 6,
+          "started_at": "2027-01-01T01:15:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:16:18Z",
+          "conclusion": "success",
+          "name": "Verify Azure-signed Windows installer",
+          "number": 7,
+          "started_at": "2027-01-01T01:16:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:16:25Z",
+          "conclusion": "success",
+          "name": "Exercise Azure-signed Windows installer dry-run",
+          "number": 8,
+          "started_at": "2027-01-01T01:16:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:16:26Z",
+          "conclusion": "success",
+          "name": "Upload Azure-signed Windows installer",
+          "number": 9,
+          "started_at": "2027-01-01T01:16:25Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:16:26Z",
+          "conclusion": "success",
+          "name": "Post Sign the downloaded Windows installer",
+          "number": 17,
+          "started_at": "2027-01-01T01:16:26Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:16:27Z",
+          "conclusion": "success",
+          "name": "Post Authenticate Azure signing identity with OIDC",
+          "number": 18,
+          "started_at": "2027-01-01T01:16:26Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:16:27Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "started_at": "2027-01-01T01:16:27Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "completed_at": "2027-01-01T01:14:13Z",
+      "conclusion": "skipped",
+      "html_url": "https://github.com/bc2116/apparatus/actions/runs/53067617254/job/164378596563",
+      "id": 164378596563,
+      "name": "Validate published acceptance source",
+      "started_at": "2027-01-01T03:40:18Z",
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "completed_at": "2027-01-01T01:14:42Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/bc2116/apparatus/actions/runs/53067617254/job/164378604199",
+      "id": 164378604199,
+      "name": "Build macOS installer wrapper",
+      "started_at": "2027-01-01T01:14:34Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2027-01-01T01:14:34Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2027-01-01T01:14:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:36Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "started_at": "2027-01-01T01:14:34Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:36Z",
+          "conclusion": "success",
+          "name": "Build and verify macOS installer",
+          "number": 3,
+          "started_at": "2027-01-01T01:14:36Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:37Z",
+          "conclusion": "success",
+          "name": "Exercise packaged dispatcher fail-closed path",
+          "number": 4,
+          "started_at": "2027-01-01T01:14:36Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:37Z",
+          "conclusion": "success",
+          "name": "Exercise packaged dispatcher identity drop",
+          "number": 5,
+          "started_at": "2027-01-01T01:14:37Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:38Z",
+          "conclusion": "success",
+          "name": "Upload unsigned macOS installer",
+          "number": 6,
+          "started_at": "2027-01-01T01:14:37Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:38Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 12,
+          "started_at": "2027-01-01T01:14:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:39Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "started_at": "2027-01-01T01:14:38Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "completed_at": "2027-01-01T01:15:08Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/bc2116/apparatus/actions/runs/53067617254/job/164378623873",
+      "id": 164378623873,
+      "name": "Build Windows installer wrapper",
+      "started_at": "2027-01-01T01:14:33Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2027-01-01T01:14:35Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2027-01-01T01:14:34Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:40Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "started_at": "2027-01-01T01:14:35Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:46Z",
+          "conclusion": "success",
+          "name": "Install pinned Inno Setup",
+          "number": 3,
+          "started_at": "2027-01-01T01:14:40Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:14:50Z",
+          "conclusion": "success",
+          "name": "Build Windows installer",
+          "number": 4,
+          "started_at": "2027-01-01T01:14:46Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:15:03Z",
+          "conclusion": "success",
+          "name": "Exercise wrapped Windows dry-run",
+          "number": 5,
+          "started_at": "2027-01-01T01:14:50Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:15:04Z",
+          "conclusion": "success",
+          "name": "Upload unsigned Windows installer",
+          "number": 6,
+          "started_at": "2027-01-01T01:15:03Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:15:06Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 12,
+          "started_at": "2027-01-01T01:15:04Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T01:15:06Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "started_at": "2027-01-01T01:15:06Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "completed_at": "2027-01-01T03:41:23Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/bc2116/apparatus/actions/runs/53067617254/job/164378925318",
+      "id": 164378925318,
+      "name": "Assemble release files and checksums",
+      "started_at": "2027-01-01T03:41:17Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2027-01-01T03:41:18Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2027-01-01T03:41:17Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:18Z",
+          "conclusion": "success",
+          "name": "Require signed installers for publication",
+          "number": 2,
+          "started_at": "2027-01-01T03:41:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:19Z",
+          "conclusion": "success",
+          "name": "Download release inputs",
+          "number": 3,
+          "started_at": "2027-01-01T03:41:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:19Z",
+          "conclusion": "success",
+          "name": "Download unsigned Windows installer",
+          "number": 4,
+          "started_at": "2027-01-01T03:41:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:20Z",
+          "conclusion": "success",
+          "name": "Download unsigned macOS installer",
+          "number": 5,
+          "started_at": "2027-01-01T03:41:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:20Z",
+          "conclusion": "success",
+          "name": "Normalize release inputs",
+          "number": 6,
+          "started_at": "2027-01-01T03:41:20Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:20Z",
+          "conclusion": "skipped",
+          "name": "Download signed Windows installer",
+          "number": 7,
+          "started_at": "2027-01-01T03:41:20Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:20Z",
+          "conclusion": "skipped",
+          "name": "Install signed Windows installer",
+          "number": 8,
+          "started_at": "2027-01-01T03:41:20Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:20Z",
+          "conclusion": "success",
+          "name": "Download Azure-signed Windows installer",
+          "number": 9,
+          "started_at": "2027-01-01T03:41:20Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:20Z",
+          "conclusion": "success",
+          "name": "Install Azure-signed Windows installer",
+          "number": 10,
+          "started_at": "2027-01-01T03:41:20Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:21Z",
+          "conclusion": "success",
+          "name": "Download signed macOS installer",
+          "number": 11,
+          "started_at": "2027-01-01T03:41:20Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:21Z",
+          "conclusion": "success",
+          "name": "Install signed macOS installer package",
+          "number": 12,
+          "started_at": "2027-01-01T03:41:21Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:21Z",
+          "conclusion": "success",
+          "name": "Generate SHA256SUMS",
+          "number": 13,
+          "started_at": "2027-01-01T03:41:21Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:22Z",
+          "conclusion": "success",
+          "name": "Upload final release files",
+          "number": 14,
+          "started_at": "2027-01-01T03:41:21Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2027-01-01T03:41:22Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "started_at": "2027-01-01T03:41:22Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "completed_at": "2027-01-01T03:41:23Z",
+      "conclusion": "skipped",
+      "html_url": "https://github.com/bc2116/apparatus/actions/runs/53067617254/job/164378974040",
+      "id": 164378974040,
+      "name": "Publish apparatus-core to PyPI",
+      "started_at": "2027-01-01T03:41:23Z",
+      "status": "completed",
+      "steps": []
+    },
+    {
+      "completed_at": "2027-01-01T03:41:23Z",
+      "conclusion": "skipped",
+      "html_url": "https://github.com/bc2116/apparatus/actions/runs/53067617254/job/164378975292",
+      "id": 164378975292,
+      "name": "Create GitHub Release",
+      "started_at": "2027-01-01T03:41:23Z",
+      "status": "completed",
+      "steps": []
+    }
+  ],
+  "path": ".github/workflows/release.yml",
+  "run_attempt": 3,
+  "run_started_at": "2027-01-01T03:40:11Z",
+  "status": "completed",
+  "updated_at": "2027-01-01T03:41:23Z",
+  "workflow_id": 331482950,
+  "workflow_sha256": "41193d0431594c59e2a09ea65e0fa402f444c684562bcbaa1a91eefd453730e8"
+}

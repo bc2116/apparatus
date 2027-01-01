@@ -1,0 +1,61 @@
+{
+  "attempt": 3,
+  "limitations": "Individual signtool, productsign, notarytool and stapler versions were not emitted",
+  "log_attempts": {
+    "Build Windows installer wrapper": 1,
+    "Build macOS installer wrapper": 1,
+    "Build release files": 1,
+    "Sign Windows installer with Azure Artifact Signing": 1,
+    "Sign and notarize macOS installer": 3
+  },
+  "macos": {
+    "build_tools": [
+      "ProductName:\t\tmacOS",
+      "ProductVersion:\t\t15.8.3",
+      "BuildVersion:\t\t24H241",
+      "9fa7537c284dcd0890628d46355442201255c9b509dd5b05374690bfd5fd22b9  /usr/bin/pkgbuild",
+      "fa6e5d7a8ddbd945a3b3aff0937fcbc97243f66a2545d5e7a95a067509da9e8e  /usr/bin/productbuild"
+    ],
+    "payload_output": "macOS package payload and launcher verified.",
+    "signing_output": [
+      "status: Accepted",
+      "The staple and validate action worked!",
+      "Status: signed by a developer certificate issued by Apple for distribution",
+      "source=Notarized Developer ID",
+      "The validate action worked!"
+    ]
+  },
+  "run": 53067617254,
+  "runner_images": {
+    "Build Windows installer wrapper": [
+      "Image: windows-2025-vs2026",
+      "Version: 20261213.340.1"
+    ],
+    "Build macOS installer wrapper": [
+      "Image: macos-15-arm64",
+      "Version: 20261215.0602.1"
+    ],
+    "Build release files": [
+      "Image: ubuntu-26.04",
+      "Version: 20261214.36.1"
+    ],
+    "Sign Windows installer with Azure Artifact Signing": [
+      "Image: windows-2025-vs2026",
+      "Version: 20261213.340.1"
+    ],
+    "Sign and notarize macOS installer": [
+      "Image: macos-15-arm64",
+      "Version: 20261215.0602.1"
+    ]
+  },
+  "windows": {
+    "basis": "Verified Azure signature and dry-run steps on the recorded workflow revision",
+    "compiler": [
+      "Inno Setup 7 (32-bit) Command-Line Compiler"
+    ],
+    "expected_sha256": "2b8734490a83f1ed074022b85d46c5ce9c3e2fbe9b63a45c28a74b478ac3a94f",
+    "pinned": "7.0.2",
+    "signtool_verified": true,
+    "timestamp": "RFC 3161 SHA256"
+  }
+}

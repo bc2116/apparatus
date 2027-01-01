@@ -1,0 +1,96 @@
+{
+  "approvals": [
+    {
+      "environments": [
+        "signing"
+      ],
+      "state": "approved"
+    }
+  ],
+  "artifacts": {
+    "apparatus-azure-signed-windows-installer-0.0.4": {
+      "digest": "sha256:ece9a07e19204cfbc458971f8a6bf70c10fb6b4c72d0b4118a0ee7c7a02fa845",
+      "id": 18372446364
+    },
+    "apparatus-release-inputs-0.0.4": {
+      "digest": "sha256:1e775e6e814c06e5a33e1006c87ca7ee749a9ee9f19c535362dfb6d76972e421",
+      "id": 18371019788
+    },
+    "apparatus-unsigned-macos-installer-0.0.4": {
+      "digest": "sha256:e60684ab70884b3e67bcf089c1634375fe380af0a234e32b75deb3eb12d3e136",
+      "id": 18372596635
+    },
+    "apparatus-unsigned-windows-installer-0.0.4": {
+      "digest": "sha256:ed271c199e3fd535b20d98ba575a2a124dd6408c6cfbc8fd2d0412bf2d057156",
+      "id": 18371508949
+    }
+  },
+  "conclusion": "failure",
+  "created_at": "2027-01-01T03:30:08Z",
+  "error": {
+    "agreement": "missing or expired",
+    "http_status": 403,
+    "productsign_wrote_package": true,
+    "ticket_observed": false
+  },
+  "event": "workflow_dispatch",
+  "head_branch": "main",
+  "head_sha": "7dac2245ce769739a68605e242c6a2eb4b429655",
+  "html_url": "https://github.com/bc2116/apparatus/actions/runs/53067617254",
+  "id": 53067617254,
+  "jobs": {
+    "Assemble release files and checksums": {
+      "conclusion": "skipped",
+      "id": 164375509547
+    },
+    "Build Windows installer wrapper": {
+      "conclusion": "success",
+      "id": 164375236390
+    },
+    "Build macOS installer wrapper": {
+      "conclusion": "success",
+      "id": 164375226476
+    },
+    "Build release files": {
+      "conclusion": "success",
+      "id": 164375211217
+    },
+    "Create GitHub Release": {
+      "conclusion": "skipped",
+      "id": 164375511046
+    },
+    "Native install and repair (${{ matrix.os }})": {
+      "conclusion": "skipped",
+      "id": 164375175724
+    },
+    "Publish apparatus-core to PyPI": {
+      "conclusion": "skipped",
+      "id": 164375510441
+    },
+    "Sign Windows installer": {
+      "conclusion": "skipped",
+      "id": 164375222136
+    },
+    "Sign Windows installer with Azure Artifact Signing": {
+      "conclusion": "success",
+      "id": 164375176319
+    },
+    "Sign and notarize macOS installer": {
+      "completed_at": "2027-01-01T03:31:03Z",
+      "conclusion": "failure",
+      "failed_step": "Sign, notarize, and staple installer package",
+      "id": 164375174276,
+      "started_at": "2027-01-01T03:30:53Z",
+      "url": "https://github.com/bc2116/apparatus/actions/runs/53067617254/job/164375174276"
+    },
+    "Validate published acceptance source": {
+      "conclusion": "skipped",
+      "id": 164375217398
+    }
+  },
+  "path": ".github/workflows/release.yml",
+  "run_attempt": 2,
+  "status": "completed",
+  "updated_at": "2027-01-01T03:31:04Z",
+  "workflow_id": 331482950
+}

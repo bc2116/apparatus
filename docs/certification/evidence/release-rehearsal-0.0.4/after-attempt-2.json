@@ -1,0 +1,161 @@
+{
+  "controls": {
+    "configuration": {
+      "APPARATUS_SIGN_MACOS": "enabled",
+      "APPARATUS_SIGN_WINDOWS": "enabled",
+      "APPARATUS_WINDOWS_SIGNING_PROVIDER": "azure-artifact-signing"
+    },
+    "publish_mode": "unset",
+    "signing": {
+      "approvals": [
+        {
+          "reviewers": 1,
+          "self_review_prevented": false
+        }
+      ],
+      "branches": [
+        {
+          "name": "main",
+          "type": "branch"
+        },
+        {
+          "name": "v*",
+          "type": "tag"
+        }
+      ],
+      "policy": {
+        "custom_branch_policies": true,
+        "protected_branches": false
+      }
+    }
+  },
+  "inventory": {
+    "current": "0.0.3",
+    "pypi": {
+      "0.0.2": {
+        "apparatus_core-0.0.2-py3-none-any.whl": "4192852c4ce46e9e2abceef989e0ee9ff708e695a0052d8258355bff35aca517",
+        "apparatus_core-0.0.2.tar.gz": "5276b33b8a33e74d41a9082f352d4e9cf4b9e0f075ca790b9c736ee7ae9ed7e7"
+      },
+      "0.0.3": {
+        "apparatus_core-0.0.3-py3-none-any.whl": "c2d765d45cff226d89c94509dce6c1ba45b226defb40a27e276aba5bece7f0fa",
+        "apparatus_core-0.0.3.tar.gz": "a1e3daf2867b973b362cdb5d16b7329e838c4620c6feb0c83dadd17fca10e949"
+      }
+    },
+    "releases": [
+      {
+        "assets": [
+          {
+            "digest": "sha256:da80add249756822aa291de61f0950cbe8b949753de0f2348fdec348c3f14214",
+            "name": "SHA256SUMS"
+          },
+          {
+            "digest": "sha256:16881503d23994461b5c2c3c655af66a010b21e0bad749696645c11fd64d67bb",
+            "name": "apparatus-installer.exe"
+          },
+          {
+            "digest": "sha256:928284435a86e5fde8ce0e9ad86b6e5d19b010cfcd93deadf133b1723400d982",
+            "name": "apparatus-installer.pkg"
+          },
+          {
+            "digest": "sha256:c87328ad4ae8f051647cd07b2faae6ff80c0fc4d87161873a716fb6bb8f5710a",
+            "name": "apparatus-payload-0.0.2.zip"
+          },
+          {
+            "digest": "sha256:4192852c4ce46e9e2abceef989e0ee9ff708e695a0052d8258355bff35aca517",
+            "name": "apparatus_core-0.0.2-py3-none-any.whl"
+          },
+          {
+            "digest": "sha256:5276b33b8a33e74d41a9082f352d4e9cf4b9e0f075ca790b9c736ee7ae9ed7e7",
+            "name": "apparatus_core-0.0.2.tar.gz"
+          },
+          {
+            "digest": "sha256:88421184286589c42b31336ade4d91b912e4fe131012a27303a037344690c133",
+            "name": "bootstrap-apparatus.ps1"
+          },
+          {
+            "digest": "sha256:7d7115e77b267fa59ba1135e9c33985c50850813c89a5a4f7cce037d7b300431",
+            "name": "bootstrap-apparatus.sh"
+          }
+        ],
+        "draft": false,
+        "published_at": "2026-09-08T20:42:55Z",
+        "tag": "v0.0.2"
+      },
+      {
+        "assets": [
+          {
+            "digest": "sha256:21d292fbd092d3d9d1590aaaeebf2b559102dddca7f8121259cc8e329c112be1",
+            "name": "SHA256SUMS"
+          },
+          {
+            "digest": "sha256:9477739b35ba522a7f266f725bf7a99a8ab5a75181a9e8ad6826a3b4c1f107d3",
+            "name": "apparatus-installer.exe"
+          },
+          {
+            "digest": "sha256:2839564fa1f85660446a347f062d72aa34433d8dd1c6c2bc0a4711e9d1206fcb",
+            "name": "apparatus-installer.pkg"
+          },
+          {
+            "digest": "sha256:3fb3d3e0400ecc35cd8e25e98b3294de671c16892392d67e1bd4011678d11f4d",
+            "name": "apparatus-payload-0.0.3.zip"
+          },
+          {
+            "digest": "sha256:c2d765d45cff226d89c94509dce6c1ba45b226defb40a27e276aba5bece7f0fa",
+            "name": "apparatus_core-0.0.3-py3-none-any.whl"
+          },
+          {
+            "digest": "sha256:a1e3daf2867b973b362cdb5d16b7329e838c4620c6feb0c83dadd17fca10e949",
+            "name": "apparatus_core-0.0.3.tar.gz"
+          },
+          {
+            "digest": "sha256:88421184286589c42b31336ade4d91b912e4fe131012a27303a037344690c133",
+            "name": "bootstrap-apparatus.ps1"
+          },
+          {
+            "digest": "sha256:7d7115e77b267fa59ba1135e9c33985c50850813c89a5a4f7cce037d7b300431",
+            "name": "bootstrap-apparatus.sh"
+          }
+        ],
+        "draft": false,
+        "published_at": "2026-10-24T03:20:58Z",
+        "tag": "v0.0.3"
+      }
+    ],
+    "tags": [
+      {
+        "name": "v0.0.1",
+        "sha": "bdee9fc0233696a3e8c1ded4c78a11ce649e792a"
+      },
+      {
+        "name": "v0.0.2",
+        "sha": "7a1b0cda634f5d44ff100f83b72fe5e3cc3a4d25"
+      },
+      {
+        "name": "v0.0.3",
+        "sha": "5890838696157a9139d91903f029b7114f1412b5"
+      }
+    ]
+  },
+  "observed": "2027-01-01T03:32:32.399986+00:00",
+  "source": {
+    "candidate": "7dac2245ce769739a68605e242c6a2eb4b429655",
+    "ci": {
+      "conclusion": "success",
+      "head_sha": "7dac2245ce769739a68605e242c6a2eb4b429655",
+      "html_url": "https://github.com/bc2116/apparatus/actions/runs/53064525715",
+      "id": 53064525715
+    },
+    "core_input_count": 271,
+    "docs_only_after_tested_revision": true,
+    "release_input_count": 283,
+    "tested": "c8e5d82c8f9fae32c51a4c280b77c9d4ab00eb0f",
+    "tree": "31a69e677eabed765f25789b21b99a75cc1985c3",
+    "workflow": {
+      "id": 331482950,
+      "name": "Release",
+      "path": ".github/workflows/release.yml",
+      "state": "active"
+    },
+    "workflow_sha256": "41193d0431594c59e2a09ea65e0fa402f444c684562bcbaa1a91eefd453730e8"
+  }
+}

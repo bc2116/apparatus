@@ -1,0 +1,44 @@
+{
+  "compiler": [
+    "Inno Setup 7 (32-bit) Command-Line Compiler"
+  ],
+  "mac_build": [
+    "ProductName:\t\tmacOS",
+    "ProductVersion:\t\t15.8.3",
+    "BuildVersion:\t\t24H241",
+    "9fa7537c284dcd0890628d46355442201255c9b509dd5b05374690bfd5fd22b9  /usr/bin/pkgbuild",
+    "fa6e5d7a8ddbd945a3b3aff0937fcbc97243f66a2545d5e7a95a067509da9e8e  /usr/bin/productbuild"
+  ],
+  "observations": {
+    "agreement": "missing or expired",
+    "apple_http_status": 403,
+    "final_archive": false,
+    "mac_productsign_wrote_package": true,
+    "notarization_confirmed": false,
+    "signed_mac_upload": false,
+    "staple_confirmed": false,
+    "windows_signtool_success": true
+  },
+  "runner_images": {
+    "Build Windows installer wrapper": [
+      "Image: windows-2025-vs2026",
+      "Version: 20261213.340.1"
+    ],
+    "Build macOS installer wrapper": [
+      "Image: macos-15-arm64",
+      "Version: 20261215.0602.1"
+    ],
+    "Build release files": [
+      "Image: ubuntu-26.04",
+      "Version: 20261214.36.1"
+    ],
+    "Sign Windows installer with Azure Artifact Signing": [
+      "Image: windows-2025-vs2026",
+      "Version: 20261213.340.1"
+    ],
+    "Sign and notarize macOS installer": [
+      "Image: macos-15-arm64",
+      "Version: 20261215.0602.1"
+    ]
+  }
+}

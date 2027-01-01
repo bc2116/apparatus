@@ -1,0 +1,93 @@
+{
+  "apparatus-azure-signed-windows-installer-0.0.4": {
+    "created_at": "2027-01-01T01:16:26Z",
+    "digest": "sha256:ece9a07e19204cfbc458971f8a6bf70c10fb6b4c72d0b4118a0ee7c7a02fa845",
+    "download_digest_verified": true,
+    "expires_at": "2027-04-01T01:14:12Z",
+    "head_sha": "7dac2245ce769739a68605e242c6a2eb4b429655",
+    "id": 18372446364,
+    "members": {
+      "apparatus-installer.exe": "e4abd7a4c2af3d01351a18af0714a0c4da89a56367f4849761f1d53cb212ed3b"
+    },
+    "run_id": 53067617254,
+    "size_in_bytes": 1559708
+  },
+  "apparatus-release-0.0.4": {
+    "created_at": "2027-01-01T03:41:22Z",
+    "digest": "sha256:303786bfcb88df04bcca4fe0c1ad0486f20e3a57b1d21aa6867bc0b5fbd5c6fd",
+    "download_digest_verified": true,
+    "expires_at": "2027-04-01T03:40:12Z",
+    "head_sha": "7dac2245ce769739a68605e242c6a2eb4b429655",
+    "id": 18379391861,
+    "members": {
+      "SHA256SUMS": "7fdeb0b4a371db3ecfdbf9a9ab5d70575ac98c6ea5973e7adc4dad2a15e3543f",
+      "apparatus-installer.exe": "e4abd7a4c2af3d01351a18af0714a0c4da89a56367f4849761f1d53cb212ed3b",
+      "apparatus-installer.pkg": "f8ebb6f30c21efc0e27296fd8d9d0ec39b3bd03519059bdb0fc480588345b436",
+      "apparatus-payload-0.0.4.zip": "b2cf3e9be0dc5abed2ba1877240d33ca0492987787982b4f692d326c32eddcc6",
+      "apparatus_core-0.0.4-py3-none-any.whl": "56ac6ae24c950de3516afc05d9ea0e3442548a468366960ab9d90fc567dfcee8",
+      "apparatus_core-0.0.4.tar.gz": "a6baf6151f183fb2eaa1eaad61411e727c876a6e5e6b17e3c1ada86c57d47a26",
+      "bootstrap-apparatus.ps1": "88421184286589c42b31336ade4d91b912e4fe131012a27303a037344690c133",
+      "bootstrap-apparatus.sh": "7d7115e77b267fa59ba1135e9c33985c50850813c89a5a4f7cce037d7b300431",
+      "release-notes.md": "6b0db92b2a77693fbbf77d3c8c3292b08f31bcb6d3567aeaba3df2a4b168b558"
+    },
+    "run_id": 53067617254,
+    "size_in_bytes": 2064627
+  },
+  "apparatus-release-inputs-0.0.4": {
+    "created_at": "2027-01-01T01:14:29Z",
+    "digest": "sha256:1e775e6e814c06e5a33e1006c87ca7ee749a9ee9f19c535362dfb6d76972e421",
+    "download_digest_verified": true,
+    "expires_at": "2027-04-01T01:14:12Z",
+    "head_sha": "7dac2245ce769739a68605e242c6a2eb4b429655",
+    "id": 18371019788,
+    "members": {
+      "apparatus-payload-0.0.4.zip": "b2cf3e9be0dc5abed2ba1877240d33ca0492987787982b4f692d326c32eddcc6",
+      "installer/macos/bootstrap-apparatus.sh": "7d7115e77b267fa59ba1135e9c33985c50850813c89a5a4f7cce037d7b300431",
+      "installer/windows/bootstrap-apparatus.ps1": "88421184286589c42b31336ade4d91b912e4fe131012a27303a037344690c133",
+      "packages/apparatus_core-0.0.4-py3-none-any.whl": "56ac6ae24c950de3516afc05d9ea0e3442548a468366960ab9d90fc567dfcee8",
+      "packages/apparatus_core-0.0.4.tar.gz": "a6baf6151f183fb2eaa1eaad61411e727c876a6e5e6b17e3c1ada86c57d47a26",
+      "release-notes.md": "6b0db92b2a77693fbbf77d3c8c3292b08f31bcb6d3567aeaba3df2a4b168b558"
+    },
+    "run_id": 53067617254,
+    "size_in_bytes": 488394
+  },
+  "apparatus-signed-macos-installer-0.0.4": {
+    "created_at": "2027-01-01T03:41:11Z",
+    "digest": "sha256:72334ab60dfff1f6a9874556ce9838e65f34746bc3c687d39bc9e48ee39c2de2",
+    "download_digest_verified": true,
+    "expires_at": "2027-04-01T03:40:12Z",
+    "head_sha": "7dac2245ce769739a68605e242c6a2eb4b429655",
+    "id": 18377979762,
+    "members": {
+      "apparatus-installer.pkg": "f8ebb6f30c21efc0e27296fd8d9d0ec39b3bd03519059bdb0fc480588345b436"
+    },
+    "run_id": 53067617254,
+    "size_in_bytes": 16189
+  },
+  "apparatus-unsigned-macos-installer-0.0.4": {
+    "created_at": "2027-01-01T01:14:39Z",
+    "digest": "sha256:e60684ab70884b3e67bcf089c1634375fe380af0a234e32b75deb3eb12d3e136",
+    "download_digest_verified": true,
+    "expires_at": "2027-04-01T01:14:12Z",
+    "head_sha": "7dac2245ce769739a68605e242c6a2eb4b429655",
+    "id": 18372596635,
+    "members": {
+      "apparatus-installer.pkg": "827cf4d734451d81c536a31d857f407a8be924b18f5b2f9b0b6d5e489326ce7f"
+    },
+    "run_id": 53067617254,
+    "size_in_bytes": 6460
+  },
+  "apparatus-unsigned-windows-installer-0.0.4": {
+    "created_at": "2027-01-01T01:15:04Z",
+    "digest": "sha256:ed271c199e3fd535b20d98ba575a2a124dd6408c6cfbc8fd2d0412bf2d057156",
+    "download_digest_verified": true,
+    "expires_at": "2027-04-01T01:14:12Z",
+    "head_sha": "7dac2245ce769739a68605e242c6a2eb4b429655",
+    "id": 18371508949,
+    "members": {
+      "apparatus-installer.exe": "54e904a42e4484b711d53939c03bb0964f4b18ee1514786acaafe8cdd977fa69"
+    },
+    "run_id": 53067617254,
+    "size_in_bytes": 1550108
+  }
+}

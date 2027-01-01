@@ -1,0 +1,25 @@
+{
+  "observations": {
+    "gatekeeper": {
+      "exit": 0,
+      "expected_output_present": true,
+      "output_sha256": "6700eb7299e9c714d9664a7628d809fc7131c9e71b099276e1e46a5d009c18f0"
+    },
+    "package_signature": {
+      "exit": 0,
+      "expected_output_present": true,
+      "output_sha256": "9622c9ff060c772bf14810ae9e870777f5d036f7e14947c08bdf7962fa7be81e"
+    },
+    "payload": {
+      "exit": 0,
+      "expected_output_present": true,
+      "output_sha256": "0429785277333a34a3a6fbd73c06d1aeb5b4ea35673865f85eee6f2c298323b2"
+    },
+    "staple": {
+      "exit": 0,
+      "expected_output_present": true,
+      "output_sha256": "406de61769eb021ec8bde26778063060cf11fd82f02c046d663bbc75d2ff9dba"
+    }
+  },
+  "package_sha256": "f8ebb6f30c21efc0e27296fd8d9d0ec39b3bd03519059bdb0fc480588345b436"
+}
