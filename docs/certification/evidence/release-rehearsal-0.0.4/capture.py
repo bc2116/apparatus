@@ -138,12 +138,15 @@ def main():
     candidate = pre["source"]["candidate"]
     base = f"actions/runs/{args.run}"
     raw = api(base)
-    jobs = api(base + "/jobs?per_page=100")["jobs"]
+    attempt = raw["run_attempt"]
+    check(attempt > 1, "expected a Mac signing retry")
+    jobs = api(base + f"/attempts/{attempt}/jobs?per_page=100")["jobs"]
+    check(all(j["run_attempt"] == attempt and j["head_sha"] == candidate for j in jobs), "job origin")
     verify_jobs(raw, jobs, candidate)
     check(raw["id"] == args.run and raw["workflow_id"] == pre["source"]["workflow"]["id"], "run identity")
     receipt = {k: raw[k] for k in (
         "id", "run_attempt", "event", "head_sha", "head_branch", "status", "conclusion",
-        "created_at", "updated_at", "html_url", "path", "workflow_id",
+        "created_at", "run_started_at", "updated_at", "html_url", "path", "workflow_id",
     )}
     receipt["workflow_sha256"] = sha(Path(WORKFLOW).read_bytes())
     check(receipt["workflow_sha256"] == pre["source"]["workflow_sha256"], "workflow drift")
@@ -154,6 +157,7 @@ def main():
     check(approvals and all(row["state"] == "approved" and set(row["environments"]) == {"signing"}
                             for row in approvals), "only signing approved")
     receipt["approvals"] = approvals
+    check(api(base, ".run_attempt") == attempt, "attempt changed during capture")
     args.downloads.mkdir(parents=True)
     args.output.mkdir(parents=True)
     save(args.output, "run.json", receipt)

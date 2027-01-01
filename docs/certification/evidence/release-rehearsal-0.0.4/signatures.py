@@ -59,19 +59,22 @@ def runner(logs, run, name):
     return values
 
 
-def hosted(logs, run):
-    images = {job: runner(logs, run, job) for job in REQUIRED - {ASSEMBLE}}
-    compiler = select(output(logs, run, "Build Windows installer wrapper", "Install pinned Inno Setup"),
+def hosted(first, retry, run):
+    # A failed-job retry carries forward the completed builds and Windows signer.
+    # Read each log from the attempt that actually ran that job.
+    attempts = {job: run["run_attempt"] if job == MAC else 1 for job in REQUIRED - {ASSEMBLE}}
+    images = {job: runner(retry if job == MAC else first, run, job) for job in attempts}
+    compiler = select(output(first, run, "Build Windows installer wrapper", "Install pinned Inno Setup"),
                       r"Inno Setup 7 \(\d+-bit\) Command-Line Compiler")
     check(compiler, "Inno Setup banner")
-    mac_info = select(output(logs, run, "Build macOS installer wrapper", "Build and verify macOS installer"),
+    mac_info = select(output(first, run, "Build macOS installer wrapper", "Build and verify macOS installer"),
                       r"(?:ProductName|ProductVersion|BuildVersion):\s*[\w.]+|[a-f0-9]{64}\s+/usr/bin/(?:pkgbuild|productbuild)")
     for tool in ("pkgbuild", "productbuild"):
         check(any(row.endswith("/" + tool) for row in mac_info), "Mac build tool " + tool)
     verified = any(re.search(r"Successfully verified: .*apparatus-installer\.exe$", row)
-                   for row in output(logs, run, WIN, "Verify Azure-signed Windows installer"))
+                   for row in output(first, run, WIN, "Verify Azure-signed Windows installer"))
     check(verified, "Windows verifier output")
-    mac = list(output(logs, run, MAC, "Sign, notarize, and staple installer package"))
+    mac = list(output(retry, run, MAC, "Sign, notarize, and staple installer package"))
     observations = [
         "status: Accepted", "The staple and validate action worked!",
         "Status: signed by a developer certificate issued by Apple for distribution",
@@ -80,7 +83,7 @@ def hosted(logs, run):
     for marker in observations:
         check(any(marker in line for line in mac), marker)
     payload = "macOS package payload and launcher verified."
-    check(payload in output(logs, run, MAC, "Re-verify signed macOS package payload"), "post-sign payload")
+    check(payload in output(retry, run, MAC, "Re-verify signed macOS package payload"), "post-sign payload")
     workflow = Path(WORKFLOW).read_text()
     check(sha(workflow.encode()) == run["workflow_sha256"], "unexpected release workflow")
     inno = re.search(r"INNO_SETUP_VERSION: '([\d.]+)'\s+INNO_SETUP_SHA256: ([0-9a-f]{64})", workflow)
@@ -88,7 +91,7 @@ def hosted(logs, run):
     for marker in ("verify /pa /tw", "Get-AuthenticodeSignature", "TimeStamperCertificate",
                    "Embedded bootstrap SHA-256 verified", "timestamp-rfc3161:", "timestamp-digest: SHA256"):
         check(marker in workflow, "missing Windows check")
-    return {"run": run["id"], "attempt": run["run_attempt"], "runner_images": images,
+    return {"run": run["id"], "attempt": run["run_attempt"], "runner_images": images, "log_attempts": attempts,
             "windows": {"compiler": compiler, "pinned": inno[1], "expected_sha256": inno[2],
                         "signtool_verified": True, "timestamp": "RFC 3161 SHA256",
                         "basis": "Verified Azure signature and dry-run steps on the recorded workflow revision"},
@@ -124,9 +127,11 @@ def main():
     args = p.parse_args()
     run = json.loads((args.output / "run.json").read_text())
     totals = json.loads((args.output / "verification.json").read_text())["distributables"]
-    data = fetch(f"actions/runs/{run['id']}/logs")
-    with zipfile.ZipFile(io.BytesIO(data)) as logs:
-        verified = hosted(logs, run)
+    base = f"actions/runs/{run['id']}/attempts"
+    check(run["run_attempt"] > 1, "expected a Mac signing retry")
+    with (zipfile.ZipFile(io.BytesIO(fetch(base + "/1/logs"))) as first,
+          zipfile.ZipFile(io.BytesIO(fetch(base + f"/{run['run_attempt']}/logs"))) as retry):
+        verified = hosted(first, retry, run)
     save(args.output, "signatures.json", verified)
     windows = inspect_timestamp(args.package.with_suffix(".exe"), totals["apparatus-installer.exe"])
     save(args.output, "local-windows-timestamp.json", windows)

@@ -1,38 +1,71 @@
-# Rehearsal evidence for 0.0.4
+# Rechecking the 0.0.4 rehearsal
 
-From the repository root, with Python 3.12 or later, run the following.
+Run the offline checker from the top of a Git checkout with the candidate
+inputs and this record. Use Python 3.12 or later and a clean source tree.
 
 ```sh
 python3 -B docs/certification/evidence/release-rehearsal-0.0.4/verify_evidence.py
 ```
 
-Success verifies the retained **failure** of attempt 1. It does not certify
-a signed bundle. The check compares input hashes, candidate and merge
-records, job results, the Windows timestamp, archive member digests,
-publication inventories and the adjacent file manifest. The manifest
-excludes itself. Run this check with the candidate's product inputs intact.
+The checker validates the adjacent file manifest, reviewed inputs, captured
+attempts and steps, signing observations, archive member hashes, checksums and
+publication inventories. It runs the installed candidate's offline checker
+too. A later release may change product files. Use the rehearsal evidence
+commit or a checkout with identical inputs to check these records.
 
-## Method
+## Original capture order
 
-The [candidate build](../release-candidate-0.0.4/README.md) was repeated
-at the merge commit with fresh directories. The merge record retains the
-expected and observed command statuses, build hashes and input counts.
+The following describes observation of one manual run. The scripts cannot
+dispatch a workflow, authorize signing or publish. The read-only online
+checks require access to the repository through the GitHub CLI. Use an
+empty external directory for `OUT` and the absolute path to this directory
+for `PROBES`. Use the pinned candidate as the working checkout, with
+`CANDIDATE` set to its full commit ID. Use the recorded run number for
+`RUN`. Keep the existing records intact.
 
-`observe.py` compared the candidate on main, green push CI, protected
-signing controls and public inventories before and after the manual run.
-`blocked.py` observed the first attempt on GitHub and verified each available
-archive digest. It requires the four original uploads, the attempt's logs,
-the exact workflow checkout, GitHub CLI access and a fresh external output
-directory. Reruns can change the available artifact list. The stored
-observations are specific to the time of capture.
+The [merge record](candidate-merge.json) compares the reviewed head and
+remote merge tree. The [candidate build recipe](../release-candidate-0.0.4/README.md)
+was repeated with the merge commit, new directories and matching labels.
+The offline check compares the captured 49 command outcomes and 12 extended
+outcomes against the qualification run. Raw inventories and command output
+stay outside this directory.
 
-`capture.py` and `signatures.py` provide shared file, step and log readers.
-Their success paths require a complete signed run. This blocked capture
-used only selected output from the hosted logs. It retained no raw logs,
-certificate subjects or installer binaries. `timestamp.py` used objdump
-and OpenSSL to read the Windows signature timestamp without running the
-installer. The time of the embedded signature was checked against the
-recorded signing step. The hosted Windows job checked publisher trust.
+1. Before the manual run, `observe.py` verified the candidate on main,
+   successful push CI, signing configuration and public inventories. After
+   the run it compared them again. Both checks require main to still point
+   to the candidate. Those observations have a limited time window.
+2. After the first failure, `blocked.py` verified the four available uploads,
+   the signing results and the reason assembly was skipped. After the second
+   failure, `retry.py` checked the Mac job and the retained uploads.
+   Each attempt has a separate comparison against the original observations.
+   A retry can replace approval history and change the available uploads,
+   so the earlier captures depend on when they were made.
+3. While the workflow artifacts and logs were available, `capture.py`
+   verified the run, signing approvals, jobs and uploaded bytes. It wrote
+   the downloaded archives and seven files to the separate downloads directory.
+4. On macOS, `signatures.py` selected specific verifications from hosted
+   job output, excluding command echoes. Attempt 1 supplied the builds and
+   Windows signing logs. Attempt 3 supplied the Mac signing log. The reader
+   limits combined logs to the recorded seconds of each step.
+   The local checks inspected the downloaded package without installation.
+   `timestamp.py` used `objdump` and OpenSSL to read the RFC 3161 timestamp
+   and match its imprint to the executable's signature. It depends on the single-signer layout of
+   this build and the recorded tools. Windows established publisher trust.
+   The script records local Mac check results before requiring success.
 
-No script here dispatches a workflow, approves a gate, signs an installer
-or publishes a release.
+```sh
+python3 -B "$PROBES/observe.py" --candidate "$CANDIDATE" --output "$OUT/before.json"
+# The authorized manual rehearsal completed between these two observations.
+python3 -B "$PROBES/observe.py" --candidate "$CANDIDATE" --before "$OUT/before.json" \
+  --output "$OUT/after.json"
+python3 -B "$PROBES/capture.py" --run "$RUN" --before "$OUT/before.json" \
+  --downloads "$OUT/signed" --output "$OUT/captured"
+python3 -B "$PROBES/signatures.py" --output "$OUT/captured" \
+  --package "$OUT/signed/apparatus-installer.pkg"
+```
+
+The retained capture omits executable binaries, raw workflow logs,
+certificate subjects, account details and machine paths. The manifest
+covers every neighboring regular file except itself. The offline check
+cannot redownload expired archives, establish live certificate status,
+replay the signed run or prove native installation and repair.

@@ -1,0 +1,18 @@
+{
+  "assembly_matches_signed_uploads": true,
+  "distributables": {
+    "apparatus-installer.exe": "e4abd7a4c2af3d01351a18af0714a0c4da89a56367f4849761f1d53cb212ed3b",
+    "apparatus-installer.pkg": "f8ebb6f30c21efc0e27296fd8d9d0ec39b3bd03519059bdb0fc480588345b436",
+    "apparatus-payload-0.0.4.zip": "b2cf3e9be0dc5abed2ba1877240d33ca0492987787982b4f692d326c32eddcc6",
+    "apparatus_core-0.0.4-py3-none-any.whl": "56ac6ae24c950de3516afc05d9ea0e3442548a468366960ab9d90fc567dfcee8",
+    "apparatus_core-0.0.4.tar.gz": "a6baf6151f183fb2eaa1eaad61411e727c876a6e5e6b17e3c1ada86c57d47a26",
+    "bootstrap-apparatus.ps1": "88421184286589c42b31336ade4d91b912e4fe131012a27303a037344690c133",
+    "bootstrap-apparatus.sh": "7d7115e77b267fa59ba1135e9c33985c50850813c89a5a4f7cce037d7b300431"
+  },
+  "exact_candidate_artifacts": true,
+  "notes_match": true,
+  "sdist_members": 94,
+  "unsigned_replaced": true,
+  "verified_downloads": 6,
+  "wheel_members": 88
+}

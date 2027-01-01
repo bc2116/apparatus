@@ -1,13 +1,13 @@
-"""Verify the blocked first attempt offline. This cannot certify a release."""
-from datetime import datetime
+"""Check the release rehearsal records in a candidate checkout, offline."""
+from datetime import datetime, timedelta
 import json
 from pathlib import Path
 import re
 import subprocess
 import sys
 
-from capture import FLAT, INPUTS, SIGNED, UNSIGNED, WIN
-from blocked import ARCHIVES, EXE, MAC, PKG, check_jobs, check_time
+from retry import compare_carried_jobs, instant, verify_failures
+from capture import ASSEMBLE, MAC, REQUIRED, FINAL, FLAT, INPUTS, SIGNED, UNSIGNED, WIN, verify_jobs
 from observe import EXPECTED, RC, WORKFLOW, check, sha
 
 HERE = Path(__file__).resolve().parent
@@ -17,13 +17,43 @@ def read(name):
     return json.loads((HERE / name).read_text())
 
 
+def verify_recovery(pre, post, run, artifacts, sig, stamp):
+    attempt = run["run_attempt"]
+    check(attempt == 3, "signed attempt number")
+    first, seen, previous = verify_failures(read, pre, attempt - 1)
+    jobs = {job["name"]: job for job in run["jobs"]}
+    check(set(jobs) == set(first) and jobs[MAC]["id"] not in seen, "retry scope")
+    compare_carried_jobs(first, jobs)
+    check(run["created_at"] == read("attempt-1.json")["created_at"], "workflow start")
+    check(previous <= instant(run["run_started_at"]) <= instant(jobs[MAC]["started_at"])
+          <= instant(jobs[MAC]["completed_at"]) <= instant(jobs[ASSEMBLE]["started_at"])
+          <= instant(jobs[ASSEMBLE]["completed_at"]) <= instant(run["updated_at"])
+          <= instant(post["observed"]), "recovery timeline")
+    check(run["approvals"] == [{"state": "approved", "environments": ["signing"]}], "retry approval")
+    for name, entry in read("archives-1.json").items():
+        check(artifacts[name] == entry, "changed archive " + name)
+    for name in (SIGNED["apparatus-installer.pkg"], FINAL):
+        check(instant(run["run_started_at"]) <= instant(artifacts[name]["created_at"])
+              <= instant(run["updated_at"]), "fresh archive " + name)
+    check(stamp == read("windows-timestamp-1.json"), "Windows timestamp changed")
+    original = read("observations-1.json")
+    check(original["mac_build"] == sig["macos"]["build_tools"] and
+          original["compiler"] == sig["windows"]["compiler"], "build evidence")
+    expected = {job: attempt if job == MAC else 1 for job in REQUIRED - {ASSEMBLE}}
+    check(sig["log_attempts"] == expected and set(sig["runner_images"]) == set(expected), "log origin")
+    for job, number in expected.items():
+        if number == 1:
+            check(original["runner_images"][job] == sig["runner_images"][job], "original runner")
+    print("Verified", len(seen), "superseded Mac jobs and signed attempt", attempt)
+
+
 def verify():
     actual = {p.name: sha(p.read_bytes()) for p in HERE.iterdir()
               if p.is_file() and p.name != "manifest.json"}
     check(actual == read("manifest.json"), "manifest")
     check(not any(p.is_symlink() for p in HERE.iterdir()), "unexpected link")
-    pre, post = read("before.json"), read("after-attempt-1.json")
-    run = read("attempt-1.json")
+    pre, post = read("before.json"), read("after.json")
+    run, capture = read("run.json"), read("verification.json")
     for key in ("inventory", "source", "controls"):
         check(pre[key] == post[key], "changed " + key)
     inventory, controls = pre["inventory"], pre["controls"]
@@ -53,55 +83,88 @@ def verify():
     extended = json.loads((RC / "extended.json").read_text())
     check(merged["extended"] == {r["label"]: r["exit"] for r in extended["commands"]}, "merged extended checks")
     check(source["workflow"]["id"] == run["workflow_id"], "workflow ID")
-    jobs = check_jobs(run)
-    check(datetime.fromisoformat(pre["observed"]) <= datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
-          <= datetime.fromisoformat(run["updated_at"].replace("Z", "+00:00"))
-          <= datetime.fromisoformat(post["observed"]), "observation times")
+    verify_jobs(run, run["jobs"], source["candidate"])
     check(run["workflow_sha256"] == source["workflow_sha256"] == sha(Path(WORKFLOW).read_bytes()), "workflow hash")
     check(run["approvals"] and all(r["state"] == "approved" and set(r["environments"]) == {"signing"}
                                   for r in run["approvals"]), "unexpected approval")
     check(source["tested"] == json.loads((RC / "source-changes.json").read_text())["tested_sha"], "tested commit")
     subprocess.run([sys.executable, "-B", RC / "verify_evidence.py"], check=True)
+    checksums = (HERE / "SHA256SUMS").read_bytes()
+    lines = checksums.decode().splitlines()
+    check(len(lines) == 7 and all(re.fullmatch(r"[a-f0-9]{64} [ *][\w.-]+", line) for line in lines),
+          "checksum file")
+    sums = {line[66:]: line[:64] for line in lines}
     pkg = json.loads((RC / "package-equivalence.json").read_text())
     check(merged["ordinary_artifacts"] == pkg["artifacts"] and merged["installed"] == pkg["installed"] and
           merged["normalized_wheel"] == pkg["normalized_wheel"], "merged builds and install")
     check(merged["wheel_files"] == len(pkg["member_hashes"]) and
           merged["sdist_files"] == len(pkg["sdist_members"]), "rebuilt archive counts")
-    catalog = read("archives-1.json")
-    check(set(catalog) == ARCHIVES and len({x["id"] for x in catalog.values()}) == 4, "four archives")
-    for a in catalog.values():
-        check(a["run_id"] == run["id"] and a["head_sha"] == run["head_sha"], "origin")
-        check(a["download_digest_verified"] and re.fullmatch(r"sha256:[a-f0-9]{64}", a["digest"]),
-              "download digest")
-        check(all(re.fullmatch(r"[a-f0-9]{64}", v) for v in a["members"].values()), "member digests")
-    expected = {**pkg["artifacts"], **{k: sha(Path(p).read_bytes()) for k, p in FLAT.items()}}
-    body = Path("CHANGELOG.md").read_text().split("## v0.0.4\n", 1)[1].split("\n## ", 1)[0].strip()
-    expected["release-notes.md"] = sha(("# Dry-run release — not published to PyPI\n\n## v0.0.4\n\n"
-                                         + body + "\n").encode())
-    uploaded = catalog[INPUTS]["members"]
-    check(len(uploaded) == 6 and {Path(k).name: v for k, v in uploaded.items()} == expected,
-          "build inputs and dry-run notes")
-    stamp = read("windows-timestamp-1.json")
-    check(catalog[SIGNED[EXE]]["members"] == {EXE: stamp["exe_sha256"]}, "signed executable")
-    check(all(set(catalog[n]["members"]) == {k} for k, n in UNSIGNED.items()) and
-          catalog[UNSIGNED[EXE]]["members"][EXE] != stamp["exe_sha256"], "unsigned files")
-    check_time(jobs[WIN], stamp)
-    check(all(re.fullmatch(r"[a-f0-9]{64}", stamp[key]) for key in ("signature_sha256", "token_sha256")),
-          "signature digests")
-    observations = read("observations-1.json")
-    check(len(observations["runner_images"]) == 5 and MAC in observations["runner_images"] and
-          observations["compiler"], "build tools")
+    check(sums == capture["distributables"] and len(sums) == 7, "checksum identities")
+    check(set(sums) == set(SIGNED) | set(FLAT) | set(pkg["artifacts"]), "seven filenames")
+    check(all(sums[k] == h for k, h in pkg["artifacts"].items()), "candidate package parity")
+    check(all(sums[k] == sha(Path(f).read_bytes()) for k, f in FLAT.items()), "bootstrap parity")
+    check(capture["wheel_members"] == len(pkg["member_hashes"]) and
+          capture["sdist_members"] == len(pkg["sdist_members"]), "member counts")
+    artifacts = read("artifacts.json")
+    check(set(artifacts) == {FINAL, INPUTS, *SIGNED.values(), *UNSIGNED.values()}, "six archives")
+    check(len({a["id"] for a in artifacts.values()}) == 6, "archive identifiers")
+    for a in artifacts.values():
+        check(a["run_id"] == run["id"] and a["head_sha"] == run["head_sha"], "archive origin")
+        check(a["download_digest_verified"] and re.fullmatch("sha256:[a-f0-9]{64}", a["digest"]), "archive verification")
+    for flag in ("exact_candidate_artifacts", "assembly_matches_signed_uploads", "unsigned_replaced", "notes_match"):
+        check(capture[flag] is True, flag)
+    check(capture["verified_downloads"] == len(artifacts), "download count")
+    final = artifacts[FINAL]["members"]
+    notes = (HERE / "release-notes.md").read_bytes()
+    check(final == {**sums, "release-notes.md": sha(notes), "SHA256SUMS": sha(checksums)}, "assembled members")
+    changelog = Path("CHANGELOG.md").read_text().split("## v0.0.4\n", 1)[1].split("\n## ", 1)[0].strip()
+    check(notes.decode() == "# Dry-run release — not published to PyPI\n\n## v0.0.4\n\n" + changelog + "\n",
+          "dry-run notes")
+    for name in SIGNED:
+        check(artifacts[SIGNED[name]]["members"] == {name: sums[name]}, "signed upload")
+        original = artifacts[UNSIGNED[name]]["members"]
+        check(set(original) == {name} and re.fullmatch(r"[0-9a-f]{64}", original[name]) and
+              original[name] != sums[name], "unsigned replacement")
+    inputs = artifacts[INPUTS]["members"]
+    check(len(inputs) == 6 and {Path(k).name: v for k, v in inputs.items()} ==
+          {k: final[k] for k in set(final) - set(SIGNED) - {"SHA256SUMS"}}, "build inputs")
+    sig = read("signatures.json")
+    check(sig["run"] == run["id"] and sig["attempt"] == run["run_attempt"], "signing source")
+    check(sig["windows"]["signtool_verified"] and sig["windows"]["timestamp"] == "RFC 3161 SHA256",
+          "Windows verification")
+    workflow = Path(WORKFLOW).read_text()
+    check(("INNO_SETUP_VERSION: '" + sig["windows"]["pinned"] + "'") in workflow and
+          "INNO_SETUP_SHA256: " + sig["windows"]["expected_sha256"] in workflow, "pinned build compiler")
+    check(sig["windows"]["compiler"] and len(sig["runner_images"]) == 5, "runner and compiler evidence")
     for tool in ("pkgbuild", "productbuild"):
-        check(any(row.endswith("/" + tool) for row in observations["mac_build"]), tool)
-    check(observations["observations"] == {
-        "windows_signtool_success": True, "mac_productsign_wrote_package": True,
-        "apple_http_status": 403, "agreement": "missing or expired",
-        "notarization_confirmed": False, "staple_confirmed": False, "signed_mac_upload": False,
-        "final_archive": False,
-    }, "unexpected signing result")
-    check(SIGNED[PKG] not in catalog, "unexpected Mac upload")
-    print("Verified blocked attempt 1, Windows timestamp, four downloads and publication hold.")
-    print("Rehearsal incomplete. Mac notarization and final assembly remain outstanding.")
+        check(any(line.endswith("/" + tool) for line in sig["macos"]["build_tools"]), tool)
+    output = sig["macos"]["signing_output"]
+    check(all(s in output for s in ("status: Accepted", "The staple and validate action worked!",
+                                     "source=Notarized Developer ID", "The validate action worked!",
+                                     "Status: signed by a developer certificate issued by Apple for distribution")),
+          "Apple signing and ticket")
+    check(sig["macos"]["payload_output"] == "macOS package payload and launcher verified.", "Mac contents")
+    stamp = read("local-windows-timestamp.json")
+    check(stamp["exe_sha256"] == sums["apparatus-installer.exe"], "local executable")
+    check(stamp["sha256_imprint"] == stamp["signature_sha256"] and
+          all(re.fullmatch(r"[0-9a-f]{64}", stamp[k]) for k in ("token_sha256", "signature_sha256")),
+          "signature timestamp imprint")
+    time = datetime.fromisoformat(stamp["timestamp_utc"])
+    check(datetime.fromisoformat(run["created_at"].replace("Z", "+00:00")) <= time <=
+          datetime.fromisoformat(run["updated_at"].replace("Z", "+00:00")), "signature timestamp outside run")
+    job, = [row for row in run["jobs"] if row["name"] == WIN]
+    sign, = [row for row in job["steps"] if row["name"] == "Sign the downloaded Windows installer"]
+    # Job timestamps are truncated to whole seconds.
+    start = datetime.fromisoformat(sign["started_at"].replace("Z", "+00:00"))
+    end = datetime.fromisoformat(sign["completed_at"].replace("Z", "+00:00")) + timedelta(seconds=1)
+    check(start <= time < end, "timestamp outside signing step")
+    verify_recovery(pre, post, run, artifacts, sig, stamp)
+    local = read("local-macos.json")
+    check(local["package_sha256"] == sums["apparatus-installer.pkg"], "local package")
+    check(set(local["observations"]) == {"package_signature", "gatekeeper", "staple", "payload"} and
+          all(v["exit"] == 0 and v["expected_output_present"] for v in local["observations"].values()),
+          "local Mac checks")
+    print("Verified manual rehearsal, signing, seven file hashes, six archives and publication hold")
 
 
 if __name__ == "__main__":
