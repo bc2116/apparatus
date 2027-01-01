@@ -1,0 +1,700 @@
+[
+  {
+    "argv": [
+      "$UV",
+      "--version"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "uv-version",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "9d3ab063e8481581b08c223d30ec4462c155076c876bdad1d9c8d6d5178b39dd"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "$SOURCE",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "source-head",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "c3e3a62647bd59abdac6141e002963df7c016655a641c8ccd02486b48c6cf625"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "$SOURCE",
+      "status",
+      "--porcelain",
+      "--untracked-files=no",
+      "--",
+      "packages/apparatus-core",
+      "starter",
+      "tools/build_payload.py",
+      "uv.lock",
+      "pyproject.toml"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "source-input-status",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "$SOURCE",
+      "ls-files",
+      "--",
+      "packages/apparatus-core",
+      "starter",
+      "tools/build_payload.py",
+      "uv.lock",
+      "pyproject.toml"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "source-input-files",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "c153d6be6f14b931616edb2f0adb40789e8ec6675e0ec8eb6aff8423d05721a8"
+  },
+  {
+    "argv": [
+      "$UV",
+      "build",
+      "--wheel",
+      "--no-sources",
+      "--out-dir",
+      "$RUN/wheel-build-1",
+      "$RUN/build-source/packages/apparatus-core"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "build-wheel-1",
+    "return_code": 0,
+    "stderr_sha256": "f6873c385a0548c83d6367f41ea269b3944cb4c70aa032abcfec00db01e3b1fc",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "$UV",
+      "build",
+      "--wheel",
+      "--no-sources",
+      "--out-dir",
+      "$RUN/wheel-build-2",
+      "$RUN/build-source/packages/apparatus-core"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "build-wheel-2",
+    "return_code": 0,
+    "stderr_sha256": "c4d9887eb30c97cbb76519711d34fb0c4effff1ce54ef876987c53ae25a27745",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "$UV",
+      "venv",
+      "--seed",
+      "--python",
+      "$BOOTSTRAP_PYTHON",
+      "$RUN/venv"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "isolated-venv",
+    "return_code": 0,
+    "stderr_sha256": "f2e3a358f8b8551e1730b35ab4bb737fae18b5580f47705663f4ee6db15b1888",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/python",
+      "-m",
+      "pip",
+      "download",
+      "--only-binary=:all:",
+      "--dest",
+      "$RUN/dependency-wheels",
+      "$RUN/wheel-build-1/apparatus_core-0.0.4-py3-none-any.whl"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "download-core-and-dependencies",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "7a787e2c0d32e815da6f1fabac0b2fca4d47ecf65115666b5781265710b18a44"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--find-links",
+      "$RUN/dependency-wheels",
+      "$RUN/wheel-build-1/apparatus_core-0.0.4-py3-none-any.whl"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "install-only-core-with-dependencies",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "88b3b242b7d067d4a0f3b3b3642edde3128de8eb0e806fe4f73c013ae0a555e2"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/python",
+      "-I",
+      "-c",
+      "import importlib.metadata as m, json, pathlib, hashlib, apparatus_core, pypdf\ndata = {'module_file': str(pathlib.Path(apparatus_core.__file__).resolve()), 'pypdf_version': pypdf.__version__, 'distributions': {}}\nfor dist in m.distributions():\n files = {}\n for f in dist.files or []:\n  p = dist.locate_file(f)\n  if p.is_file() and not str(f).endswith('.pyc'):\n   files[str(f)] = hashlib.sha256(p.read_bytes()).hexdigest()\n data['distributions'][dist.metadata['Name']] = {'version': dist.version, 'file_hashes': files}\nprint(json.dumps(data))"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "installed-identity",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "92d43324f2c5c7a48a19173080f48c445bbeddfb00db0dd809e23eca896e0484"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/python",
+      "$RUN/build-source/tools/build_payload.py",
+      "--out",
+      "$RUN/payload-build-1"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "build-payload-1",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "aebc8f59898e8d797828269711f1ddb1d39cb3935d132b589f02b1d51b7586df"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/python",
+      "$RUN/build-source/tools/build_payload.py",
+      "--out",
+      "$RUN/payload-build-2"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "build-payload-2",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "34b11720022f081a60e88f7fe83a3477f9eb319ad45021549627899f27362504"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "init",
+      "$RUN/runtime/init-apparatus"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "apparatus-init",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6e66c5fba62662fde69fc3fd2b7bb4ca39ba06b6a06e69efed2c572e389ae98f"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "init",
+      "$RUN/runtime/init-apparatus"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "apparatus-repeat-init",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "0ceb93713c239cad4f73dcaa1f2767d95c042adc879ab5bb7644e5014a3651fb"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "init",
+      "$RUN/runtime/init-apparatus"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "apparatus-repair-init",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "be70c6703cd5ab1e7aa1024752a527f894f5e0543fca695d8518a6ddf343cc8c"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/ap",
+      "init",
+      "$RUN/runtime/init-ap"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "ap-init",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6e66c5fba62662fde69fc3fd2b7bb4ca39ba06b6a06e69efed2c572e389ae98f"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/ap",
+      "init",
+      "$RUN/runtime/init-ap"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "ap-repeat-init",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "0ceb93713c239cad4f73dcaa1f2767d95c042adc879ab5bb7644e5014a3651fb"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/ap",
+      "init",
+      "$RUN/runtime/init-ap"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "ap-repair-init",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "be70c6703cd5ab1e7aa1024752a527f894f5e0543fca695d8518a6ddf343cc8c"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "init",
+      "$RUN/runtime/continuation-area"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "continuation-init",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6e66c5fba62662fde69fc3fd2b7bb4ca39ba06b6a06e69efed2c572e389ae98f"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "project",
+      "bind",
+      "$RUN/runtime/continuation-area/project",
+      "--workspace",
+      "$RUN/runtime/continuation-area"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "bind-project",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "61fd7415845caa8ade1e94caf579fad0df9e52a7c35ef9afe74a752e3d9d1682"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "task",
+      "start",
+      "$RUN/runtime/continuation-area/project",
+      "--save-memory"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "start-saving-task",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "cccbf98da4d487410f56f55d2fd61438e89217a4d27e78852a3bb22908e858e3"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "--task",
+      "c80e81fc-4764-448b-8524-3ccb8cdf70b8",
+      "memory",
+      "add-fact",
+      "$RUN/runtime/continuation-area/project",
+      "--title",
+      "Harbor session format",
+      "--body",
+      "The synthetic session has ten participants and lasts forty minutes. Source: project/brief.md."
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "save-synthetic-fact",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "b942a135ca27fac9e40125abfa29e52cfe2c46759016f5f67674307d6afa7de4"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "resume",
+      "$RUN/runtime/continuation-area/project"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "resume-bound-project",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "ab8143bd00f678e5fc7a336468a9637fec9952aa317c36cc62e7f7ea28df7f5f"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "--task",
+      "c80e81fc-4764-448b-8524-3ccb8cdf70b8",
+      "library",
+      "add",
+      "$RUN/runtime/continuation-area/project",
+      "project/library-note.md"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "library-add-library-note.md",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e52999aa4d0eaf39858ab5b3c61dcaba9cb661ac698509e094a3ac8f81422ceb"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "library",
+      "search",
+      "$RUN/runtime/continuation-area/project",
+      "violet",
+      "--json"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "library-search-library-note.md",
+    "return_code": 0,
+    "stderr_sha256": "c80c689492a4043f12c024548d09faabe48df502b082294efdcb10d22ecbce47",
+    "stdout_sha256": "d48336573e1033cd627586373d445092f8155dfb1c0a2c821164d379bf023480"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "--task",
+      "c80e81fc-4764-448b-8524-3ccb8cdf70b8",
+      "library",
+      "add",
+      "$RUN/runtime/continuation-area/project",
+      "project/library-page.pdf"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "library-add-library-page.pdf",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "5e09aab7dfea284333f2841562eded9316bf1ec2e779f33d18b4998d8fc0a097"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "library",
+      "search",
+      "$RUN/runtime/continuation-area/project",
+      "Amber",
+      "--json"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "library-search-library-page.pdf",
+    "return_code": 0,
+    "stderr_sha256": "c80c689492a4043f12c024548d09faabe48df502b082294efdcb10d22ecbce47",
+    "stdout_sha256": "5a9de96181e2abc4e95ec6b5f7780e9ce355ae1d9adb00ae9c74bd1323f1ec98"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "--task",
+      "c80e81fc-4764-448b-8524-3ccb8cdf70b8",
+      "library",
+      "add",
+      "$RUN/runtime/continuation-area/project",
+      "project/malformed.pdf"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "library-malformed-pdf",
+    "return_code": 1,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "4a61e009dcf509a5e5a8de2f8922712bbd0ebfa26f89acabc81446b30d8ccea8"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/python",
+      "-I",
+      "-c",
+      "import json; from pathlib import Path; from dataclasses import asdict; from apparatus_core.library.extractors import extract_bytes; print(json.dumps(asdict(extract_bytes(Path('synthetic.pdf'), b'not a PDF SYNTHETIC_MALFORMED_PDF_CONTENT_MUST_NOT_LEAK'))))"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "malformed-extractor-boundary",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "ca4f550e7acb83a477c7ef351815646d9e0ea9e22fff97b3bca284a62775c490"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "check",
+      "$RUN/runtime/continuation-area/project"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "check-bound-project",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "ce702822ce9c93de6508ce64da040389be53c4fb070c7e460e21887a1dabfe31"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "task",
+      "start",
+      "$RUN/runtime/continuation-area/project",
+      "--no-memory"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "start-no-save-task",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "a207e218eac69ace5389b839c8fb8ec5638c6eac9269cededb60d58058bad305"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "--task",
+      "11e26985-7d0f-470a-b839-31fac1d34d03",
+      "memory",
+      "add-fact",
+      "$RUN/runtime/continuation-area/project",
+      "--title",
+      "Must not be retained",
+      "--body",
+      "Synthetic no-save content."
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "no-save-managed-write-refused",
+    "return_code": 1,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "5d2173fcb1c06567e248fdd4710fc1675c415833cac3b5ed4cfdebacc45a65d2"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "task",
+      "show",
+      "$RUN/runtime/continuation-area/project",
+      "11e26985-7d0f-470a-b839-31fac1d34d03"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "no-save-task-show",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "a207e218eac69ace5389b839c8fb8ec5638c6eac9269cededb60d58058bad305"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "--task",
+      "11e26985-7d0f-470a-b839-31fac1d34d03",
+      "resume",
+      "$RUN/runtime/continuation-area/project"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "no-save-resume",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "7c7fb1218617faf8d8c28f57821918f54b922505e9f5f337865ca87760fde3ba"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "--task",
+      "11e26985-7d0f-470a-b839-31fac1d34d03",
+      "check",
+      "$RUN/runtime/continuation-area/project"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "no-save-check",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "ce702822ce9c93de6508ce64da040389be53c4fb070c7e460e21887a1dabfe31"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "init",
+      "$RUN/runtime/backup-canonical/area"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "backup-init-canonical",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6e66c5fba62662fde69fc3fd2b7bb4ca39ba06b6a06e69efed2c572e389ae98f"
+  },
+  {
+    "argv": [
+      "git",
+      "init",
+      "--quiet",
+      "$RUN/runtime/backup-canonical/area/project"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "backup-project-git-init-canonical",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "backup",
+      "export",
+      "$RUN/runtime/backup-canonical/area",
+      "$RUN/runtime/backup-canonical/exports"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "backup-export-canonical",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "dfe64ee5ca571f0b6640e8171b45ceca1b37a2193c3533aa462cb3d975e4b051"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "init",
+      "$RUN/runtime/backup-system-alias/area"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "backup-init-system-alias",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6e66c5fba62662fde69fc3fd2b7bb4ca39ba06b6a06e69efed2c572e389ae98f"
+  },
+  {
+    "argv": [
+      "git",
+      "init",
+      "--quiet",
+      "$RUN/runtime/backup-system-alias/area/project"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "backup-project-git-init-system-alias",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "backup",
+      "export",
+      "$RUN/runtime/backup-system-alias/area",
+      "$RUN/runtime/backup-system-alias/destination-ancestor-alias/exports"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "backup-export-system-alias",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "b647e1c5a7f48deb795206cba555d129c2c7b3f496a570668696a42b70bc764c"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "init",
+      "$RUN/runtime/backup-leaf-link/area"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "backup-init-leaf-link",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6e66c5fba62662fde69fc3fd2b7bb4ca39ba06b6a06e69efed2c572e389ae98f"
+  },
+  {
+    "argv": [
+      "git",
+      "init",
+      "--quiet",
+      "$RUN/runtime/backup-leaf-link/area/project"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "backup-project-git-init-leaf-link",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "backup",
+      "export",
+      "$RUN/runtime/backup-leaf-link/area",
+      "$RUN/runtime/backup-leaf-link/destination-leaf-link"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "backup-export-leaf-link",
+    "return_code": 2,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "64455c0381ce214add3bebf2fc9f540b4881b08cccd84860fb22c6c6fc24fa86"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "init",
+      "$RUN/runtime/backup-alias-inside/area"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "backup-init-alias-inside",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "6e66c5fba62662fde69fc3fd2b7bb4ca39ba06b6a06e69efed2c572e389ae98f"
+  },
+  {
+    "argv": [
+      "git",
+      "init",
+      "--quiet",
+      "$RUN/runtime/backup-alias-inside/area/project"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "backup-project-git-init-alias-inside",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "$RUN/venv/bin/apparatus",
+      "backup",
+      "export",
+      "$RUN/runtime/backup-alias-inside/area",
+      "$RUN/runtime/backup-alias-inside/inside-ancestor-alias/inside-exports"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "backup-export-alias-inside",
+    "return_code": 2,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "d9e1d1083fae40360f65f215498971f936ad476b1a9ee3d9bc2e927b9177fe57"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "$SOURCE",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "source-head-after",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "c3e3a62647bd59abdac6141e002963df7c016655a641c8ccd02486b48c6cf625"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "$SOURCE",
+      "status",
+      "--porcelain",
+      "--untracked-files=no",
+      "--",
+      "packages/apparatus-core",
+      "starter",
+      "tools/build_payload.py",
+      "uv.lock",
+      "pyproject.toml"
+    ],
+    "cwd": "$RUN/runtime/external-cwd",
+    "label": "source-input-status-after",
+    "return_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

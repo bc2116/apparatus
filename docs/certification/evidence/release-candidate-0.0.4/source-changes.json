@@ -1,0 +1,61 @@
+{
+  "artifacts": {
+    "apparatus-payload-0.0.4.zip": "b2cf3e9be0dc5abed2ba1877240d33ca0492987787982b4f692d326c32eddcc6",
+    "apparatus_core-0.0.4-py3-none-any.whl": "56ac6ae24c950de3516afc05d9ea0e3442548a468366960ab9d90fc567dfcee8",
+    "apparatus_core-0.0.4.tar.gz": "a6baf6151f183fb2eaa1eaad61411e727c876a6e5e6b17e3c1ada86c57d47a26"
+  },
+  "candidate_unused": true,
+  "changed_from_003": [
+    "CHANGELOG.md",
+    "packages/apparatus-core/pyproject.toml",
+    "packages/apparatus-core/src/apparatus_core/__init__.py",
+    "packages/apparatus-core/src/apparatus_core/check.py",
+    "packages/apparatus-core/src/apparatus_core/cli.py",
+    "packages/apparatus-core/src/apparatus_core/commands/check.py",
+    "packages/apparatus-core/src/apparatus_core/commands/init.py",
+    "packages/apparatus-core/src/apparatus_core/commands/mcp.py",
+    "packages/apparatus-core/src/apparatus_core/commands/memory.py",
+    "packages/apparatus-core/src/apparatus_core/commands/project.py",
+    "packages/apparatus-core/src/apparatus_core/commands/recall.py",
+    "packages/apparatus-core/src/apparatus_core/commands/render.py",
+    "packages/apparatus-core/src/apparatus_core/commands/resume.py",
+    "packages/apparatus-core/src/apparatus_core/commands/skill.py",
+    "packages/apparatus-core/src/apparatus_core/commands/task.py",
+    "packages/apparatus-core/src/apparatus_core/instruction_updates.py",
+    "packages/apparatus-core/src/apparatus_core/library/index.py",
+    "packages/apparatus-core/src/apparatus_core/mcp_protocol.py",
+    "packages/apparatus-core/src/apparatus_core/project_binding.py",
+    "packages/apparatus-core/src/apparatus_core/recall.py",
+    "packages/apparatus-core/src/apparatus_core/render.py",
+    "packages/apparatus-core/src/apparatus_core/skill_adapters.py",
+    "packages/apparatus-core/src/apparatus_core/skills.py",
+    "packages/apparatus-core/src/apparatus_core/starter/payload/.agents/skills/apparatus-research-and-summarize/SKILL.md",
+    "packages/apparatus-core/src/apparatus_core/starter/payload/Welcome.md",
+    "starter/payload/.agents/skills/apparatus-research-and-summarize/SKILL.md",
+    "starter/payload/Welcome.md",
+    "tools/build_payload.py",
+    "uv.lock"
+  ],
+  "checked_public_version": "0.0.3",
+  "public_003": {
+    "apparatus_core-0.0.3-py3-none-any.whl": "c2d765d45cff226d89c94509dce6c1ba45b226defb40a27e276aba5bece7f0fa",
+    "apparatus_core-0.0.3.tar.gz": "a1e3daf2867b973b362cdb5d16b7329e838c4620c6feb0c83dadd17fca10e949"
+  },
+  "public_sha": "5890838696157a9139d91903f029b7114f1412b5",
+  "release_inputs": {
+    ".github/workflows/release.yml": "41193d0431594c59e2a09ea65e0fa402f444c684562bcbaa1a91eefd453730e8",
+    ".gitignore": "0476f13873a10ba7ef09b62a0d3dda45440651add7c7fe91850f46e561a0838c",
+    "CHANGELOG.md": "55a98efb3f129f713d7c74f6bb2feec587acf876d76d9055d4b908a7ff6cea34",
+    "installer/macos/bootstrap-apparatus.sh": "7d7115e77b267fa59ba1135e9c33985c50850813c89a5a4f7cce037d7b300431",
+    "installer/macos/build-package.sh": "da0cd09891f416725c5f07d8c8d6aecc39bb38dae5f313aa613d687d244ba0f4",
+    "installer/macos/package-scripts/postinstall": "c3128f2f336c5b5234e7d0dddea9411273501ae387ebbfe366f54fb225b746a4",
+    "installer/macos/verify-package.sh": "54c2e9447961e418aee3cc8f83a3b2e35b4c7c158802504d77afd58bf238aa22",
+    "installer/windows/apparatus-installer.iss": "b162e7b068759a3d03500ab0fdec977286936fa8390f141225495cd1c6f67887",
+    "installer/windows/bootstrap-apparatus.ps1": "88421184286589c42b31336ade4d91b912e4fe131012a27303a037344690c133",
+    "installer/windows/build-installer.ps1": "3fbe48bcf36ff52ba6a80d6fd3ec587b5c02ae59577b96ac9d0a7fde88f5460a",
+    "packages/apparatus-mailbox-survey/pyproject.toml": "8502aa29b5381b9d714b9d9674b2be4dbb4274e79de1e48b6e2356038f55d1b8",
+    "tools/installer_acceptance/acceptance.py": "2ae72a478c262e5e402290a005f4114d63e6c549943c51e11c4c11f078e9ffc3"
+  },
+  "tested_sha": "c8e5d82c8f9fae32c51a4c280b77c9d4ab00eb0f",
+  "tree": "f880c92839c4258432222a1eecf14929a392a37d"
+}

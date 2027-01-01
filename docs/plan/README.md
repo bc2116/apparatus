@@ -207,7 +207,7 @@ later slices remain planned.
 | 78 | [Opt-in Memory save tools for the local tool server](PR-78-memory-save-tools.md) | Native reach | ✅ landed | 76 |
 | 79 | [Improve Library recall](PR-79-library-recall.md) | Core 0.0.4 | ✅ landed | 78 |
 | 80 | [Guide upgrades](PR-80-upgrade-guidance.md) | Core 0.0.4 | ✅ landed | 79 |
-| 81 | [Qualify installed 0.0.4](PR-81-candidate-004.md) | Core 0.0.4 | ready | 80 |
+| 81 | [Qualify installed 0.0.4](PR-81-candidate-004.md) | Core 0.0.4 | ✅ landed | 80 |
 | 82 | [Verify signed 0.0.4 rehearsal](PR-82-signed-rehearsal-004.md) | Core 0.0.4 | ready | 81 |
 
 Statuses: `ready` (prompt complete, dependencies may still be pending),

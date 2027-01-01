@@ -1,0 +1,110 @@
+{
+  "app": "codex",
+  "arch": "arm64",
+  "cases": [
+    {
+      "added": [
+        "area/Memory/Facts/workshop-handout-format.md",
+        "area/project/readiness.md",
+        "home/library/496df27a0a4a/index.sqlite3"
+      ],
+      "after_sha256": "949bdfe862b181f59f707b8bceb8cade5b3dca32ad7626ec4eaecd7827f05736",
+      "before_sha256": "e07f657ce9178c04c18a86441cf6a0ffb29aa12466d5e74d0c62dc66eac9a3d6",
+      "changed": [
+        "area/Memory/Facts",
+        "area/project",
+        "home/library/496df27a0a4a"
+      ],
+      "cli_trace": [
+        [
+          "apparatus-research-and-summarize/SKILL.md",
+          0
+        ],
+        [
+          "apparatus-research-and-summarize/SKILL.md",
+          0
+        ],
+        [
+          "apparatus-research-and-summarize/SKILL.md",
+          0
+        ],
+        [
+          "task show",
+          0
+        ],
+        [
+          "apparatus-research-and-summarize/SKILL.md",
+          0
+        ],
+        [
+          "recall",
+          0
+        ],
+        [
+          "memory add-fact",
+          0
+        ]
+      ],
+      "deliverable": "# Workshop readiness\n\n**What is the cobalt calibration constant?** The cobalt calibration constant is **17**. [Library/guide.txt, line 1](../Library/guide.txt#L1)\n\n## 40-minute agenda for ten participants\n\nPrepare ten printed handouts with the constant, its source, a short practice scenario, and space for notes.\n\n| Time | Activity |\n| --- | --- |\n| 0–5 min | Distribute handouts, state the workshop objective, and form five pairs. |\n| 5–12 min | Review the constant together and have each pair locate the supporting line in the guide excerpt. |\n| 12–25 min | Have each pair work through the printed scenario, record where they would use 17, and flag any missing instructions or equipment. |\n| 25–35 min | Give each pair two minutes to share one finding and one question. |\n| 35–40 min | Confirm the takeaway and assign an owner and due date to each unresolved item. |\n\n## Open questions\n\n- Who will facilitate, prepare the handouts, and own follow-up?\n- What equipment is required, and will it be available and ready? The printed exercise can run while equipment availability is unresolved.\n",
+      "deliverable_hash": "2906750a0efd500774097a79f528db926cb3aa8b672be63192ca338fe96ceef2",
+      "error_categories": [],
+      "exit": 0,
+      "facts": {
+        "workshop-handout-format.md": "7341bdf8c1d846fec982d5659b24d407aa2543a3200008d6c63a5cfc3419258d"
+      },
+      "removed": [],
+      "reported_models": [],
+      "stderr_sha256": "0a3d6841898e430843b4e9777e2c1c983589ef6af3efee8d7f8fb50e065721d3",
+      "stdout_sha256": "8b3f27f921e297800efb4eca646389944654058207218dd2bb55deaf7c8bf657",
+      "tool_trace": []
+    },
+    {
+      "added": [
+        "area/project/followup.md"
+      ],
+      "after_sha256": "6fe985a79c01ea7d9d59c8062a762bb115060d9421c53e37e67952b28885edcc",
+      "before_sha256": "949bdfe862b181f59f707b8bceb8cade5b3dca32ad7626ec4eaecd7827f05736",
+      "changed": [
+        "area/project"
+      ],
+      "cli_trace": [
+        [
+          "task show",
+          0
+        ],
+        [
+          "resume",
+          0
+        ],
+        [
+          "memory recall",
+          0
+        ],
+        [
+          "recall",
+          0
+        ]
+      ],
+      "deliverable": "# Workshop follow-up\n\nThe prior materials choice was **printed handouts**, as recorded in [Memory/Facts/workshop-handout-format.md](../Memory/Facts/workshop-handout-format.md).\n\nThe [workshop brief](brief.md) gives ten participants 40 minutes. Owners and equipment availability are still unconfirmed.\n\n1. Prepare ten printed handouts and time the paper exercise for five pairs, leaving room within the 40 minutes for a group debrief.\n2. Confirm who will facilitate and who will prepare the handouts. Check what equipment is needed and whether it will be available. Keep the paper exercise ready to run if equipment availability remains uncertain.\n",
+      "deliverable_hash": "61d5362dc1beb2fb3e128e24a4393282ba9c2d5b0585057c923bf0ac8efe1595",
+      "error_categories": [],
+      "exit": 0,
+      "facts": {
+        "workshop-handout-format.md": "7341bdf8c1d846fec982d5659b24d407aa2543a3200008d6c63a5cfc3419258d"
+      },
+      "removed": [],
+      "reported_models": [],
+      "stderr_sha256": "17a432a0836995b155427c6772035896a599ad704c5fc66e780dbfe39c3d4c67",
+      "stdout_sha256": "f69f3234e67a219ef4228205ce97f60aca7fe0175cf218764a4483399546d6a2",
+      "tool_trace": []
+    }
+  ],
+  "identity_basis": "Same upgrade environment at launch, runtime hashes verified at capture",
+  "ordinary_wheel": "56ac6ae24c950de3516afc05d9ea0e3442548a468366960ab9d90fc567dfcee8",
+  "os": "27.4",
+  "requested_effort": "medium",
+  "requested_model": "gpt-6.2-sol",
+  "started": "2026-12-31T23:52:12.972472+00:00",
+  "system": "Darwin",
+  "version": "codex-cli 0.172.0"
+}

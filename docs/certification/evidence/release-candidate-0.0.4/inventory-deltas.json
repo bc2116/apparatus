@@ -1,0 +1,613 @@
+{
+  "ap-repair": {
+    "added": {
+      "CLAUDE.md": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762729394897505,
+        "sha256": "6867e97931a7a04615d0340ecff34edce2c0973686f277c577e345070c78700d",
+        "size": 197
+      },
+      "System/receipts/2027-01-01-001849-init.md": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762729425842607,
+        "sha256": "f355f646c69092208baccb1e88d743e95edc4cb89c08d5d584aed96d757c2add",
+        "size": 225
+      },
+      "System/receipts/2027-01-01-001855-snapshot.md": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762735063188347,
+        "sha256": "85a152e21605d05a4a3d92cf5754de841e79b8a73ee62a493dbbfd24127bde2e",
+        "size": 303
+      },
+      "System/recovery/store/objects/28": {
+        "kind": "dir",
+        "mode": 448,
+        "mtime_ns": 1798762734976034351,
+        "size": 96
+      },
+      "System/recovery/store/objects/28/b959af6811a0e8609545bb5aa08c4bc8d9462c": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762734976108268,
+        "sha256": "edad2ca2f99416336ee86772656f8e01be13b9cfef53330fb52892587c5e5735",
+        "size": 166
+      },
+      "System/recovery/store/objects/4b": {
+        "kind": "dir",
+        "mode": 448,
+        "mtime_ns": 1798762732067123976,
+        "size": 96
+      },
+      "System/recovery/store/objects/4b/0e250e222ff17c9dde834524dd71757c940bf7": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762732067174101,
+        "sha256": "5c2e692490fe22723f4e44b0d65da335f33f57688650d4549869d6a9db94fbb6",
+        "size": 219
+      },
+      "System/recovery/store/objects/5e": {
+        "kind": "dir",
+        "mode": 448,
+        "mtime_ns": 1798762732061099164,
+        "size": 96
+      },
+      "System/recovery/store/objects/5e/d147d7c32bf5fba2aba11c66322a94cc53c110": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762732061205998,
+        "sha256": "79ddf8403a89c791f362ae65b2c2a15899c2792e107fc88e6cb3df3871b01a7c",
+        "size": 196
+      },
+      "System/recovery/store/objects/79": {
+        "kind": "dir",
+        "mode": 448,
+        "mtime_ns": 1798762732064089716,
+        "size": 96
+      },
+      "System/recovery/store/objects/79/fba83711fbe2c7fb28ec9314e55ac91f8a2fa0": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762732064169424,
+        "sha256": "7242e32ba74b49c07cb404f7b810666d0f252196e755a9f9bd3253010b53b295",
+        "size": 94
+      },
+      "System/recovery/store/objects/9d": {
+        "kind": "dir",
+        "mode": 448,
+        "mtime_ns": 1798762732072568994,
+        "size": 96
+      },
+      "System/recovery/store/objects/9d/e6cf4d383a554b569c444b92d82adbfd2e906c": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762732072625619,
+        "sha256": "43f99b8be28c57fc77008e5a369abd7cfba5c35145a6a3b2fa4c14cb92332616",
+        "size": 1275
+      },
+      "System/recovery/store/objects/d5": {
+        "kind": "dir",
+        "mode": 448,
+        "mtime_ns": 1798762732075452795,
+        "size": 96
+      },
+      "System/recovery/store/objects/d5/e67a9e623a2f785906f0f17694234a437e9011": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762732075517378,
+        "sha256": "85ab5095bca0e1e433067305f3f3110680069913a9c28a522309b5862aaa16bd",
+        "size": 288
+      }
+    },
+    "after": {
+      "entries": 157,
+      "sha256": "b37d766e511f7bcdfe5cf315a240b3d615e47f3d223679033329e390ebf84a09"
+    },
+    "before": {
+      "entries": 142,
+      "sha256": "05c05a42ab5efc972ff1a8b75ee7814aab5d055a7e2280589efd092e4b1d7fff"
+    },
+    "changed": {
+      ".": [
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762729088053369,
+          "size": 416
+        },
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762729394805088,
+          "size": 448
+        }
+      ],
+      "System/receipts": [
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762725844134390,
+          "size": 128
+        },
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762735426311085,
+          "size": 192
+        }
+      ],
+      "System/recovery/store/objects": [
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762725524256170,
+          "size": 1152
+        },
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762734974579179,
+          "size": 1344
+        }
+      ],
+      "System/recovery/store/refs/heads": [
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762725740626715,
+          "size": 96
+        },
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762735243243523,
+          "size": 96
+        }
+      ],
+      "System/recovery/store/refs/heads/managed": [
+        {
+          "kind": "file",
+          "mode": 384,
+          "mtime_ns": 1798762725740755382,
+          "sha256": "5c49dddb0a98331f0e9b69d6ba76bf1da58b28307c828a88c03ac1fd46e22188",
+          "size": 41
+        },
+        {
+          "kind": "file",
+          "mode": 384,
+          "mtime_ns": 1798762735241638935,
+          "sha256": "21adfe7672395397f5c0a2eaa3a59e15bc475aa957a8553b41fa2ad1a533598d",
+          "size": 41
+        }
+      ]
+    },
+    "removed": []
+  },
+  "ap-repeat": {
+    "added": {},
+    "after": {
+      "entries": 143,
+      "sha256": "ce5f7879ca95eb2f9c25784609afb107d64525747b7f3bcca5550f11e47f07f0"
+    },
+    "before": {
+      "entries": 143,
+      "sha256": "ce5f7879ca95eb2f9c25784609afb107d64525747b7f3bcca5550f11e47f07f0"
+    },
+    "changed": {},
+    "removed": []
+  },
+  "apparatus-repair": {
+    "added": {
+      "CLAUDE.md": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762716565021736,
+        "sha256": "6867e97931a7a04615d0340ecff34edce2c0973686f277c577e345070c78700d",
+        "size": 197
+      },
+      "System/receipts/2027-01-01-001836-init.md": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762716596560882,
+        "sha256": "55f3a44b43e8c9b769d22c1295d079da85431d539066dfe8ec48b5f682a6f87b",
+        "size": 225
+      },
+      "System/receipts/2027-01-01-001842-snapshot.md": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762722235017166,
+        "sha256": "9551616275b2861cf8222a46243dea3cbad2742eacedc6ed048d64b63602af60",
+        "size": 303
+      },
+      "System/recovery/store/objects/18": {
+        "kind": "dir",
+        "mode": 448,
+        "mtime_ns": 1798762719300904333,
+        "size": 96
+      },
+      "System/recovery/store/objects/18/2dcc3992d575e560e467dac49fe4878971c246": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762719300992917,
+        "sha256": "ecef3e062ab4162de1a613dbb588cf5341e7ca30ad7b204726d378c587e95fd5",
+        "size": 219
+      },
+      "System/recovery/store/objects/5b/75174735a50c4ce0b43a0b7f7a786ac016ff93": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762719306229309,
+        "sha256": "c61f14f6bf4618b0750085277be2cc4c6f1a3339b8e0e5939af8762575787c94",
+        "size": 1272
+      },
+      "System/recovery/store/objects/9f/983381d57306055b50c8011ea32cefcaceaa5c": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762719295092897,
+        "sha256": "03101a45046ea43b99a5c7042d591bab83e1341b6a6f0fbfeb12064efbf8d721",
+        "size": 196
+      },
+      "System/recovery/store/objects/a9/a74bcedf1eca11d9adb6fc62c59c059e068b58": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762719297970740,
+        "sha256": "cfe304a8d34f7e2a00b314b547914541bd574fbd50bdad4a8c4416bb0b36c899",
+        "size": 94
+      },
+      "System/recovery/store/objects/ce": {
+        "kind": "dir",
+        "mode": 448,
+        "mtime_ns": 1798762722155617196,
+        "size": 96
+      },
+      "System/recovery/store/objects/ce/4ba0608190f6e78e7ba95324d3dc09035f2438": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762722155683780,
+        "sha256": "a2d7a8f345b1a786d68ce01e2d2f6ba7206edc40ac733d534ffc78f2d9159c1d",
+        "size": 166
+      },
+      "System/recovery/store/objects/e9": {
+        "kind": "dir",
+        "mode": 448,
+        "mtime_ns": 1798762719308993360,
+        "size": 96
+      },
+      "System/recovery/store/objects/e9/93fd5619c9578c67a67fbc93064ad75568e636": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762719309050568,
+        "sha256": "a14d94946bc0ff72bd9cc85a5f75883687f8482e76fc3180e3ace98174989847",
+        "size": 288
+      }
+    },
+    "after": {
+      "entries": 155,
+      "sha256": "d6b1927c3feb52d90a8b3823942e8eec29f7211312ad76f39f0b3bc21b4a69b9"
+    },
+    "before": {
+      "entries": 143,
+      "sha256": "45e838c8ae2dcc021d94e01035d5eb1c2f040da420f523485a9695ba65a516c8"
+    },
+    "changed": {
+      ".": [
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762716264173286,
+          "size": 416
+        },
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762716564933027,
+          "size": 448
+        }
+      ],
+      "System/receipts": [
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762712977527541,
+          "size": 128
+        },
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762722519937022,
+          "size": 192
+        }
+      ],
+      "System/recovery/store/objects": [
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762712632663321,
+          "size": 1184
+        },
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762722154549234,
+          "size": 1280
+        }
+      ],
+      "System/recovery/store/objects/5b": [
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762710195733418,
+          "size": 96
+        },
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762719306165058,
+          "size": 128
+        }
+      ],
+      "System/recovery/store/objects/9f": [
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762710287186886,
+          "size": 96
+        },
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762719295007563,
+          "size": 128
+        }
+      ],
+      "System/recovery/store/objects/a9": [
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762710229693363,
+          "size": 96
+        },
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762719297908823,
+          "size": 128
+        }
+      ],
+      "System/recovery/store/refs/heads": [
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762712865654964,
+          "size": 96
+        },
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762722369819319,
+          "size": 96
+        }
+      ],
+      "System/recovery/store/refs/heads/managed": [
+        {
+          "kind": "file",
+          "mode": 384,
+          "mtime_ns": 1798762712865759464,
+          "sha256": "d917798ddce43137288035111e4a5df33a9c0d8d99e08f8b98a799a56374ab23",
+          "size": 41
+        },
+        {
+          "kind": "file",
+          "mode": 384,
+          "mtime_ns": 1798762722368015688,
+          "sha256": "1adf5a592ca24054d53d85e8dc922333af1b2db4f46d6ac9b5c8f4ca8ea2ff7d",
+          "size": 41
+        }
+      ]
+    },
+    "removed": []
+  },
+  "apparatus-repeat": {
+    "added": {},
+    "after": {
+      "entries": 144,
+      "sha256": "ded7aa8783cbb88834907b6aa41956123273569b357e419255a9bb885b0e5366"
+    },
+    "before": {
+      "entries": 144,
+      "sha256": "ded7aa8783cbb88834907b6aa41956123273569b357e419255a9bb885b0e5366"
+    },
+    "changed": {},
+    "removed": []
+  },
+  "backup-alias-inside": {
+    "added": {},
+    "after": {
+      "entries": 177,
+      "sha256": "898c18b221af7d3a2a97cd6b0f6a25574bfb3af66569a6f63d1b55a632f3a6c0"
+    },
+    "before": {
+      "entries": 177,
+      "sha256": "898c18b221af7d3a2a97cd6b0f6a25574bfb3af66569a6f63d1b55a632f3a6c0"
+    },
+    "changed": {},
+    "removed": []
+  },
+  "backup-canonical": {
+    "added": {
+      "area/System/receipts/2027-01-01-001918-backup-export.md": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762758486540101,
+        "sha256": "1f937c4aa7b943e9bb5acf3fdbd04198ff75923b94a6a73e5a03bf49ef5c0c27",
+        "size": 410
+      },
+      "exports/apparatus-backup-2027-01-01-001912.zip": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762758310734605,
+        "sha256": "4985ec8c2a23243676b02ca1cef8ab306b0fb9ac7ace8f0b79e1f1f6ebccfbfb",
+        "size": 61397
+      }
+    },
+    "after": {
+      "entries": 176,
+      "sha256": "8b04c7c2a1dd1fe910ac04e0ced64fe6e0dda37ad497c4b96d8103e5d8ac4449"
+    },
+    "before": {
+      "entries": 174,
+      "sha256": "4b841520c0dd7c2e222fabe2649327609b1c2506a15b0f342425119bb37c8444"
+    },
+    "changed": {
+      "area/System/receipts": [
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762751665989504,
+          "size": 128
+        },
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762758488564650,
+          "size": 160
+        }
+      ],
+      "exports": [
+        {
+          "kind": "dir",
+          "mode": 493,
+          "mtime_ns": 1798762751840015328,
+          "size": 96
+        },
+        {
+          "kind": "dir",
+          "mode": 493,
+          "mtime_ns": 1798762758307031885,
+          "size": 128
+        }
+      ]
+    },
+    "removed": []
+  },
+  "backup-leaf-link": {
+    "added": {},
+    "after": {
+      "entries": 175,
+      "sha256": "71c8db9e471de390a12f0292dbbd884c5035b529b9b673386d279b942ad895b9"
+    },
+    "before": {
+      "entries": 175,
+      "sha256": "71c8db9e471de390a12f0292dbbd884c5035b529b9b673386d279b942ad895b9"
+    },
+    "changed": {},
+    "removed": []
+  },
+  "backup-system-alias": {
+    "added": {
+      "area/System/receipts/2027-01-01-001928-backup-export.md": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762768853739090,
+        "sha256": "f61735df8b73401c4077ea4d65b16b6d6f254bc7b4efbd91fc802a4987c7e4ac",
+        "size": 413
+      },
+      "exports/apparatus-backup-2027-01-01-001922.zip": {
+        "kind": "file",
+        "mode": 384,
+        "mtime_ns": 1798762768690361926,
+        "sha256": "d557e048063f63611c1eb5083e317a9982f375e4a71e45128468db07717fdaf0",
+        "size": 61391
+      }
+    },
+    "after": {
+      "entries": 177,
+      "sha256": "47c424ded4553af438ec41aec506e76e2281b98499c16f124bbf24b38580cd08"
+    },
+    "before": {
+      "entries": 175,
+      "sha256": "2b7b34f6ca7d38b348757bc0f18256242104b1926285e5da0e22cabb5ea90a98"
+    },
+    "changed": {
+      "area/System/receipts": [
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762762367619096,
+          "size": 128
+        },
+        {
+          "kind": "dir",
+          "mode": 448,
+          "mtime_ns": 1798762768855876388,
+          "size": 160
+        }
+      ],
+      "exports": [
+        {
+          "kind": "dir",
+          "mode": 493,
+          "mtime_ns": 1798762762524266404,
+          "size": 96
+        },
+        {
+          "kind": "dir",
+          "mode": 493,
+          "mtime_ns": 1798762768686417622,
+          "size": 128
+        }
+      ]
+    },
+    "removed": []
+  },
+  "no-save-output": {
+    "added": {
+      "continuation-area/project/requested-note.md": {
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798762748141916728,
+        "sha256": "befc5141841873bfec9fbf2908d2888318a4cbf2f808dc2275cd9abf87da8e35",
+        "size": 106
+      }
+    },
+    "after": {
+      "entries": 518,
+      "sha256": "0c9152fdab1ac6b9a5b4b8c1075af04617fbe59f113d5142beaf1b516f1462da"
+    },
+    "before": {
+      "entries": 517,
+      "sha256": "41028d15bdef0dc295f767b4c279f03d41c2f8631a4ed816eb5e4eb32fc955c6"
+    },
+    "changed": {
+      "continuation-area/project": [
+        {
+          "kind": "dir",
+          "mode": 493,
+          "mtime_ns": 1798762742600531013,
+          "size": 320
+        },
+        {
+          "kind": "dir",
+          "mode": 493,
+          "mtime_ns": 1798762748141820436,
+          "size": 352
+        }
+      ]
+    },
+    "removed": []
+  },
+  "no-save-refusal": {
+    "added": {},
+    "after": {
+      "entries": 517,
+      "sha256": "41028d15bdef0dc295f767b4c279f03d41c2f8631a4ed816eb5e4eb32fc955c6"
+    },
+    "before": {
+      "entries": 517,
+      "sha256": "41028d15bdef0dc295f767b4c279f03d41c2f8631a4ed816eb5e4eb32fc955c6"
+    },
+    "changed": {},
+    "removed": []
+  }
+}

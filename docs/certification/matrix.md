@@ -1,12 +1,30 @@
 # Certification matrix — focused release evidence
 
-Updated 2026-10-23 (America/Los_Angeles). Version `0.0.3` is published on
+Updated 2026-12-31 (America/Los_Angeles). Version `0.0.3` is published on
 [PyPI](https://pypi.org/project/apparatus-core/0.0.3/) and
 [GitHub](https://github.com/bc2116/apparatus/releases/tag/v0.0.3). Both native
 wrappers are signed; the Mac package is notarized and stapled. Installation and
 repair passed on hosted Windows x64 and Mac ARM64. These bounded observations
 establish neither broad app certification nor corporate deployment approval.
 Historical app results and held PR24 evidence retain their original payloads.
+
+## Version 0.0.4 installed candidate
+
+Observed 2026-12-31 on macOS 27.4 ARM64. The
+[candidate record](release-candidate-0.0.4.md) identifies the source,
+wheel, test prompts and limits. The two CLI apps used the same installed
+wheel, upgraded from public 0.0.3. Their follow-ups cited the saved Fact
+and added only the requested project file.
+
+| Tested variant | Observed scope |
+|---|---|
+| [Codex CLI 0.172.0](evidence/release-candidate-0.0.4/codex.json) | Two fresh chats passed through the CLI. GPT-6.2 Sol and medium effort were requested. The [directed probe](evidence/release-candidate-0.0.4/directed.json) separately verified tool recall, save and suppression. |
+| [Claude Code CLI 2.1.356](evidence/release-candidate-0.0.4/claude.json) | Two chats passed with reported `claude-sonnet-5-6` after a capture fix. The first chat requested Library and Fact tools. The continuation requested resume, Memory recall and opt-out. |
+| Cursor IDE | The installed 3.37.9 bundle opened the synthetic project as Grok Build with Grok 4.7 Extra High. No chats were submitted to that agent. Cursor behavior remains unverified for this build. |
+| Codex desktop, other variants and native installation of this version | Untested here. |
+
+The old rows retain their own scope. Public delivery and native installer
+acceptance are separate from the installed wheel observations.
 
 ## Version 0.0.3 release acceptance
 
