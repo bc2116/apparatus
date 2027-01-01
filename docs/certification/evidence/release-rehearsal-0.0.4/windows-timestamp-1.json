@@ -1,0 +1,8 @@
+{
+  "exe_sha256": "e4abd7a4c2af3d01351a18af0714a0c4da89a56367f4849761f1d53cb212ed3b",
+  "openssl": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+  "sha256_imprint": "bf41dc47f92c2f48a825eba72d5b04c6b6bc2d79ade37a78084ce4f30af4d04a",
+  "signature_sha256": "bf41dc47f92c2f48a825eba72d5b04c6b6bc2d79ade37a78084ce4f30af4d04a",
+  "timestamp_utc": "2027-01-01T01:16:16.380000+00:00",
+  "token_sha256": "cbbe8d8e064c033bd8ad4bb26d3fed7219b5daff399992a1de157a99e5acbb43"
+}

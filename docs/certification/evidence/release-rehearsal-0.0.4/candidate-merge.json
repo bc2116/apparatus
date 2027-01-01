@@ -1,0 +1,158 @@
+{
+  "build_input": "c8e5d82c8f9fae32c51a4c280b77c9d4ab00eb0f",
+  "documentation_changes": 29,
+  "extended": {
+    "adoption-rerun": 0,
+    "decision-recall": 0,
+    "decision-save": 0,
+    "explicit-adoption": 0,
+    "managed-restore": 0,
+    "no-save-task": 0,
+    "reject-implicit-adoption": 2,
+    "saving-task": 0,
+    "snapshot": 0,
+    "source-add": 0,
+    "source-search": 0,
+    "stale-search": 0
+  },
+  "installed": {
+    "aliases": {
+      "ap": "0.0.4",
+      "apparatus": "0.0.4"
+    },
+    "distribution": "0.0.4",
+    "fresh_init_and_check": true,
+    "pypdf": "7.4.2",
+    "runtime": "0.0.4"
+  },
+  "merge": {
+    "baseRefOid": "648741ec880481dc1a7c0a66c597a68c83fe8268",
+    "checks": [
+      [
+        "test",
+        "SUCCESS"
+      ],
+      [
+        "Analyze (actions)",
+        "SUCCESS"
+      ],
+      [
+        "Analyze (python)",
+        "SUCCESS"
+      ],
+      [
+        "Windows safety (learned-skills)",
+        "SUCCESS"
+      ],
+      [
+        "Windows safety (recovery)",
+        "SUCCESS"
+      ],
+      [
+        "Windows safety (workspace)",
+        "SUCCESS"
+      ],
+      [
+        "Windows safety (library)",
+        "SUCCESS"
+      ],
+      [
+        "bootstrap-windows",
+        "SUCCESS"
+      ],
+      [
+        "bootstrap-macos",
+        "SUCCESS"
+      ],
+      [
+        "windows-safety",
+        "SUCCESS"
+      ],
+      [
+        "CodeQL",
+        "SUCCESS"
+      ]
+    ],
+    "headRefOid": "8f646a71b4438ae698c0559751eeeb0546e0ba51",
+    "mergeCommit": {
+      "oid": "7dac2245ce769739a68605e242c6a2eb4b429655"
+    },
+    "mergedAt": "2027-01-01T00:47:20Z",
+    "number": 86,
+    "state": "MERGED",
+    "url": "https://github.com/bc2116/apparatus/pull/86"
+  },
+  "no_save": {
+    "entries": 521,
+    "requested_note_only": true,
+    "unchanged_after_refusal": true
+  },
+  "normalized_wheel": "4a67fc1e4b8382618200b7ead96c08a071f280a54628fef629098e1c3a9389c6",
+  "ordinary_artifacts": {
+    "apparatus-payload-0.0.4.zip": "b2cf3e9be0dc5abed2ba1877240d33ca0492987787982b4f692d326c32eddcc6",
+    "apparatus_core-0.0.4-py3-none-any.whl": "56ac6ae24c950de3516afc05d9ea0e3442548a468366960ab9d90fc567dfcee8",
+    "apparatus_core-0.0.4.tar.gz": "a6baf6151f183fb2eaa1eaad61411e727c876a6e5e6b17e3c1ada86c57d47a26"
+  },
+  "readiness": {
+    "ap-init": 0,
+    "ap-repair-init": 0,
+    "ap-repeat-init": 0,
+    "apparatus-init": 0,
+    "apparatus-repair-init": 0,
+    "apparatus-repeat-init": 0,
+    "backup-export-alias-inside": 2,
+    "backup-export-canonical": 0,
+    "backup-export-leaf-link": 2,
+    "backup-export-system-alias": 0,
+    "backup-init-alias-inside": 0,
+    "backup-init-canonical": 0,
+    "backup-init-leaf-link": 0,
+    "backup-init-system-alias": 0,
+    "backup-project-git-init-alias-inside": 0,
+    "backup-project-git-init-canonical": 0,
+    "backup-project-git-init-leaf-link": 0,
+    "backup-project-git-init-system-alias": 0,
+    "bind-project": 0,
+    "build-payload-1": 0,
+    "build-payload-2": 0,
+    "build-wheel-1": 0,
+    "build-wheel-2": 0,
+    "check-bound-project": 0,
+    "continuation-init": 0,
+    "download-core-and-dependencies": 0,
+    "install-only-core-with-dependencies": 0,
+    "installed-identity": 0,
+    "isolated-venv": 0,
+    "library-add-library-note.md": 0,
+    "library-add-library-page.pdf": 0,
+    "library-malformed-pdf": 1,
+    "library-search-library-note.md": 0,
+    "library-search-library-page.pdf": 0,
+    "malformed-extractor-boundary": 0,
+    "no-save-check": 0,
+    "no-save-managed-write-refused": 1,
+    "no-save-resume": 0,
+    "no-save-task-show": 0,
+    "resume-bound-project": 0,
+    "save-synthetic-fact": 0,
+    "source-head": 0,
+    "source-head-after": 0,
+    "source-input-files": 0,
+    "source-input-status": 0,
+    "source-input-status-after": 0,
+    "start-no-save-task": 0,
+    "start-saving-task": 0,
+    "uv-version": 0
+  },
+  "records": {
+    "compare-merge.json": "818218a07bb2648ac82efec33f58255b1cdb7201ec7445eb3bf9e3a83f5ef24b",
+    "evidence-merge/commands.json": "a2eacb6bdc6f5549ea016b51ff5a3c4e3fa8e1b6a507c03ed4504d1b49f48f09",
+    "evidence-merge/results.json": "5a94b64ab52032d584714a69316dbe4db94cdd8c2d765e77475a9c4c6837268d",
+    "extended-merge.json": "e1df076cd7b7c3624a97db84688c2e179e3dfcb72817e883d01e03dce39bd5c0"
+  },
+  "release_inputs": 12,
+  "sdist_files": 94,
+  "source_inputs": 271,
+  "tree": "31a69e677eabed765f25789b21b99a75cc1985c3",
+  "wheel_files": 88
+}

@@ -10,6 +10,10 @@ Historical app results and held PR24 evidence retain their original payloads.
 
 ## Version 0.0.4 installed candidate
 
+The [first signed rehearsal](release-rehearsal-0.0.4.md) stopped at Apple
+notarization. Windows signature, timestamp and signed dry-run checks passed.
+The signed Mac upload and final bundle are missing. Publication is on hold.
+
 Observed 2026-12-31 on macOS 27.4 ARM64. The
 [candidate record](release-candidate-0.0.4.md) identifies the source,
 wheel, test prompts and limits. The two CLI apps used the same installed
